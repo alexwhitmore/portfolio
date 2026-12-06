@@ -25,6 +25,6 @@ template: |
     {{#each items}}<li><a href="{{url}}">{{label}}</a></li>{{/each}}
   </ul>
 style: |
-  .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--h-text-sm); }
-  .links a { color: var(--h-text-muted); text-decoration: none; }
-  .links a:hover { color: var(--h-text); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .links a { color: var(--h-text); text-decoration: underline; text-decoration-color: var(--h-border-strong); text-underline-offset: 4px; }
+  .links a:hover { text-decoration-color: currentColor; }

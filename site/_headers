@@ -13,7 +13,10 @@
 /pictures.bc071f5009.js
   Cache-Control: public, max-age=31536000, immutable
 
-/site.5035024ab9.css
+/search.5e8f615e30.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/site.bcad34ad46.css
   Cache-Control: public, max-age=31536000, immutable
 
 /toc.4dae4424b3.js

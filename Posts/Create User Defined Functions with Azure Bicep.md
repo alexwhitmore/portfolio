@@ -1,7 +1,6 @@
 ---
 date: 2024-08-11
 description: "Write your own Bicep functions to keep repeated logic consistent, and how they replaced my helper modules."
-tags: [bicep, arm, azure]
 ---
 
 ## What is Azure Bicep?
@@ -274,7 +273,7 @@ The outputs from these functions are:
 ]
 ```
 
-As you can see, while the IP addresses are the same, each resource requires a different format with different parameter names. This variation in required formats makes it an ideal use case for helper functions, allowing us to maintain consistency and reduce errors in our deployments.
+The IP addresses are the same, but each resource wants them in a different shape with different parameter names. That makes it a good job for a function: one place to get the format right.
 
 ## Conclusion
 

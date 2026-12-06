@@ -3,7 +3,7 @@
   "author": "Alex Whitmore",
   "description": "Alex Whitmore is a Senior Engineer working on DevOps and cloud infrastructure, and the maker of Hatch.",
   "url": "https://whitmore.io/",
-  "kind": "portfolio",
+  "kind": "blog",
   "folders": [
     "Posts",
     "Projects",
@@ -22,12 +22,11 @@
     "align": "center",
     "header": "plain",
     "themeToggle": "show",
-    "hero": "show",
-    "posts": "columns",
-    "postsLabel": "Writing",
-    "labels": "quiet",
+    "hero": "hide",
+    "posts": "list",
+    "labels": "heading",
     "readingTime": "show",
-    "toc": "rail",
+    "toc": "side",
     "links": "subtle",
     "code": "fill",
     "radius": 10,
@@ -47,20 +46,23 @@
         "size": 14
       },
       "meta": {
-        "font": "mono",
-        "size": 13,
-        "color": "faint"
+        "size": 14,
+        "color": "muted"
       },
       "label": {
-        "size": 13,
-        "weight": 500,
-        "color": "muted"
+        "size": 15,
+        "weight": 600,
+        "color": "text"
       },
       "code": {
         "size": 13.5
       },
       "homeBody": {
+        "size": 16,
         "color": "text"
+      },
+      "postTitle": {
+        "weight": 500
       }
     },
     "colors": {
@@ -74,7 +76,8 @@
         "text": "#e6e7e3",
         "accent": "#8fd0aa"
       }
-    }
+    },
+    "space": 0.8
   },
   "footer": {
     "credit": true,

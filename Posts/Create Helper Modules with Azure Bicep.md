@@ -1,7 +1,6 @@
 ---
 date: 2024-06-16
 description: "Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions."
-tags: [bicep, arm, azure]
 ---
 
 ## What is Azure Bicep?
@@ -53,7 +52,9 @@ The basic syntax for a Storage Account module. The snippet uses the resource fro
 
 ## Why should I use modules?
 
-Modules make your files easier to read, easier to reuse and flatter. They also let you create _helper modules_. A helper module is a Bicep module that does not deploy any Azure resources, but it can assist you with repetitive tasks where you may need formatted values.
+Modules make your files easier to read, easier to reuse and flatter. They also let you create _helper modules_.
+
+A helper module deploys no Azure resources. It handles repetitive work, like returning values in the format you need.
 
 This helps when you need the same values throughout your code base, such as IP addresses, dates and resource naming conventions. These values need a certain format, and the more your code base grows, the more places need them.
 
