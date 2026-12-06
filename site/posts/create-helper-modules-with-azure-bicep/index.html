@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Helper Modules with Azure Bicep · Alex Whitmore</title>
+<meta name="description" content="Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.">
+<link rel="canonical" href="https://whitmore-io.pages.dev/posts/create-helper-modules-with-azure-bicep/">
+<meta property="og:site_name" content="Alex Whitmore">
+<meta property="og:title" content="Create Helper Modules with Azure Bicep">
+<meta property="og:description" content="Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://whitmore-io.pages.dev/posts/create-helper-modules-with-azure-bicep/">
+<meta property="og:image" content="https://whitmore-io.pages.dev/assets/bicep.5c597f9a49.webp">
+<meta property="article:published_time" content="2024-06-16">
+<meta property="article:tag" content="bicep">
+<meta property="article:tag" content="arm">
+<meta property="article:tag" content="azure">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Create Helper Modules with Azure Bicep">
+<meta name="twitter:description" content="Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.">
+<meta name="twitter:image" content="https://whitmore-io.pages.dev/assets/bicep.5c597f9a49.webp">
+<meta name="author" content="Alex Whitmore">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Create Helper Modules with Azure Bicep","description":"Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.","datePublished":"2024-06-16","author":{"@type":"Person","name":"Alex Whitmore"},"image":"https://whitmore-io.pages.dev/assets/bicep.webp","mainEntityOfPage":"https://whitmore-io.pages.dev/posts/create-helper-modules-with-azure-bicep/","keywords":"bicep, arm, azure"}</script>
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Hatch">
+<link rel="icon" href="../../assets/diamond.86329c89c2.svg">
+<meta name="hatch-root" content="../../">
+<script src="../../mode.76eea63a88.js"></script>
+<link rel="stylesheet" href="../../site.597e5e722c.css">
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href]:not([href*=':'], [href^='//'], [href^='#'], [href*='__'], [href$='.md' i], [href$='.xml' i], [href$='.json' i], [href$='.txt' i], [href$='.pdf' i], [href$='.zip' i], [href$='.csv' i], [href$='.png' i], [href$='.jpg' i], [href$='.jpeg' i], [href$='.gif' i], [href$='.webp' i], [href$='.avif' i], [href$='.svg' i], [href$='.mp4' i], [href$='.webm' i], [href$='.mov' i], [href$='.mp3' i], [href$='.wav' i], [href$='.ogg' i], [href$='.m4a' i], [rel~=nofollow], [download], [target])"},"eagerness":"moderate"}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Alex Whitmore" href="../../feed.xml">
+</head>
+<body class="kind-blog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../"><img class="brand-logo logo-light" src="../../assets/diamond.86329c89c2.svg" alt="" width="24" height="24"><img class="brand-logo logo-dark" src="../../assets/diamond-dark.39cf907495.svg" alt="" width="24" height="24">Alex Whitmore</a>
+  
+  <nav aria-label="Site"><a href="../../posts/">Posts</a><a href="../../tags/">Tags</a><a href="../../about/">About</a></nav>
+  <button class="search-open" type="button" aria-haspopup="dialog" data-root="../../">Search <kbd>/</kbd></button>
+  <button type="button" class="mode-toggle" data-theme-toggle aria-label="Switch between light and dark"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="frame">
+
+
+<main id="main" tabindex="-1">
+<article class="note post has-toc">
+<header class="note-head"><img class="cover" alt="" src="../../assets/bicep.5c597f9a49.webp" srcset="../../assets/bicep.5c597f9a49.webp 576w" sizes="(max-width: 760px) 100vw, 720px" width="576" height="438" decoding="async"><h1>Create Helper Modules with Azure Bicep</h1><p class="meta"><time datetime="2024-06-16">Jun 16, 2024</time> · <span class="reading-time">3 min read</span> · <a class="tag" href="../../tags/bicep/">#bicep</a> <a class="tag" href="../../tags/arm/">#arm</a> <a class="tag" href="../../tags/azure/">#azure</a></p></header>
+<nav class="post-toc is-inline" aria-label="On this page" data-toc><div class="toc-in"><p class="toc-title">On this page</p><ul><li class="l2"><a href="#what-is-azure-bicep"><span class="toc-text">What is Azure Bicep?</span></a></li><li class="l2"><a href="#what-are-bicep-modules"><span class="toc-text">What are Bicep modules?</span></a></li><li class="l2"><a href="#why-should-i-use-modules"><span class="toc-text">Why should I use modules?</span></a></li><li class="l2"><a href="#problem"><span class="toc-text">Problem</span></a></li><li class="l2"><a href="#solution"><span class="toc-text">Solution</span></a></li><li class="l2"><a href="#summary"><span class="toc-text">Summary</span></a></li></ul></div></nav><div class="prose">
+<h2 id="what-is-azure-bicep"><a class="anchor" href="#what-is-azure-bicep" aria-hidden="true" tabindex="-1">#</a>What is Azure Bicep?</h2>
+<p><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep" rel="noopener" class="external">Bicep</a> is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.</p>
+<pre data-lang="bicep"><code class="language-bicep">// storage-account.bicep
+
+@description('Optional. The location of the resource to be deployed in to.')
+param location string = resourceGroup().location
+
+@description('Required. The name of the Storage Account resource.')
+param storageAccountName string
+
+resource storageAccount 'Microsoft.Storage/storageAccounts@2021-06-01' = {
+  name: storageAccountName
+  location: location
+  sku: {
+    name: 'Standard_LRS'
+  }
+  kind: 'StorageV2'
+  properties: {
+    accessTier: 'Hot'
+  }
+}</code></pre>
+<p>A Bicep resource used for deploying a Standard Azure Storage Account.</p>
+<hr>
+<h2 id="what-are-bicep-modules"><a class="anchor" href="#what-are-bicep-modules" aria-hidden="true" tabindex="-1">#</a>What are Bicep modules?</h2>
+<p>Modules are Bicep files that are deployed from another Bicep file which improve the readability of your code by encapsulating complex details of your deployment. Modules also unlock the ability to reuse code for different deployments. To learn more, you can <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules" rel="noopener" class="external">read the documentation</a>.</p>
+<pre data-lang="bicep"><code class="language-bicep">// main.bicep
+
+var storageAccountName = 'toylaunch${uniqueString(resourceGroup().id)}'
+
+module storageAccountModule '../storage-account.bicep' = {
+  name: 'storageDeploy'
+  params: {
+    storageAccountName: storageAccountName
+  }
+}</code></pre>
+<p>Basic syntax for defining a Storage Account module - the above snippet is directly consuming the resource from <code>storage-account.bicep</code>.</p>
+<hr>
+<h2 id="why-should-i-use-modules"><a class="anchor" href="#why-should-i-use-modules" aria-hidden="true" tabindex="-1">#</a>Why should I use modules?</h2>
+<p>Bicep modules will improve readability, reusability, and flatten your files. If this wasn&#39;t reason enough, you can create <em>helper modules</em>. A helper module is a Bicep module that does not deploy any Azure resources, but it can assist you with repetitive tasks where you may need formatted values.</p>
+<p>This is helpful when you need certain values throughout your code base. Some examples are IP addresses, dates, and resource naming conventions. These values require a certain format and are frequently and as your code base grows, the more places you need to use them.</p>
+<h2 id="problem"><a class="anchor" href="#problem" aria-hidden="true" tabindex="-1">#</a>Problem</h2>
+<p>Let&#39;s take IP addresses as an example. IP addresses require a certain format which is not always consistent between resources, which creates a challenge to manage your infrastructure. An incorrect format can result in deployment errors or connectivity issues, causing potential downtime. For example:</p>
+<pre data-lang="bicep"><code class="language-bicep">module storageAccountModule '../storage-account.bicep' = {
+  name: 'storageDeploy'
+  params: {
+    storageAccountName: storageAccountName
+    networkAcls: {
+      defaultAction: 'deny'
+      // ipRules: IPRule[]
+      ipRules: [
+        {
+          action: 'Allow'
+          value: '192.0.2.0/24'
+        }
+      ]
+    }
+  }
+}</code></pre>
+<p>The <code>IPRule</code> arrays are made up of objects with two values inside: <strong>action</strong> and <strong>value</strong>. Action is the action of the IP rule which has a type of <code>&#39;Allow&#39; | &#39;Deny&#39;</code>, and value specifies the IP or IP range in <a href="https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing" rel="noopener" class="external">CIDR</a> format.</p>
+<p>The previous IP address configuration is of course valid for storage accounts, but this wouldn&#39;t work for something like CosmosDB.</p>
+<pre data-lang="bicep"><code class="language-bicep">// main.bicep
+
+module cosmos '../cosmos.bicep' = {
+  name: 'cosmosDeploy'
+  params: {
+    cosmosAccountName: cosmosAccountName
+    // ipRules: IPRule[]
+    ipRules: [
+      {
+        ipAddressOrRange: '192.0.2.0/24'
+      }
+    ]
+  }
+}</code></pre>
+<p>Within <code>IPRule</code> only <code>ipAddressOrRange</code> is valid.</p>
+<h2 id="solution"><a class="anchor" href="#solution" aria-hidden="true" tabindex="-1">#</a>Solution</h2>
+<p>To avoid misconfigurations or a large variable containing all IP addresses at the top of all your Bicep files, you can make use of a helper module.</p>
+<pre data-lang="bicep"><code class="language-bicep">// ip-range-helper.bicep
+
+var whiteListedIps = [
+  {
+    Name: 'Rule1'
+    CIDR: '192.0.2.0/24'
+    StartIP: '192.0.2.0'
+    EndIP: '192.0.2.255'
+  }
+]
+
+var cosmosFormat = [for address in whiteListedIps: {
+  ipAddressOrRange: address.CIDR
+}]
+
+var storageFormat = [for address in whiteListedIps: {
+  value: address.CIDR
+  action: 'Allow'
+}]
+
+output cosmosFormat array = cosmosFormat
+output storageFormat array = storageFormat</code></pre>
+<p>Now to consume this module:</p>
+<pre data-lang="bicep"><code class="language-bicep">// main.bicep
+
+module ipRangeHelper '../ip-range-helper.bicep' = {
+  name: 'ip-ranges'
+}
+
+module storageAccountModule '../storage-account.bicep' = {
+  name: 'storageDeploy'
+  params: {
+    storageAccountName: storageAccountName
+    networkAcls: {
+      defaultAction: 'deny'
+      ipRules: ipRangeHelper.outputs.storageFormat
+    }
+  }
+}
+
+module cosmos '../cosmos.bicep' = {
+  name: 'cosmosDeploy'
+  params: {
+    cosmosAccountName: cosmosAccountName
+    ipRules: ipRangeHelper.outputs.cosmosFormat
+  }
+}</code></pre>
+<hr>
+<h2 id="summary"><a class="anchor" href="#summary" aria-hidden="true" tabindex="-1">#</a>Summary</h2>
+<p>Bicep modules are handy for improving readability and reusability in your code, but are also a powerful tool for repetitive tasks and enforcing consistency in your infrastructure. These helpers allow you to define a consistent formatting one time which can then be used everywhere.</p>
+</div>
+<nav class="pager" aria-label="More pages"><span></span><a class="next" href="../../posts/create-user-defined-functions-with-azure-bicep/"><small>Newer</small>Create User Defined Functions with Azure Bicep</a></nav>
+</article>
+</main>
+
+</div>
+<footer class="foot"><span>© Alex Whitmore</span><span>Made with <a href="https://github.com/alexwhitmore/hatch" rel="noopener">Hatch</a></span></footer>
+<script src="../../search.5e8f615e30.js" defer></script><script src="../../toc.4dae4424b3.js" defer></script><script src="../../blocks.896f5ae373.js" defer></script><script src="../../pictures.bc071f5009.js" defer></script>
+</body>
+</html>
