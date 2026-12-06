@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
-<title>Alex Whitmore</title>
-<link>https://whitmore.io/</link>
-<description>Experienced DevOps and cloud technologies developer currently working as a Senior Engineer at a Fortune 500 company. Specializing in building infrastructure, managing systems, and release management.</description>
-<item><title>Create User Defined Functions with Azure Bicep</title><link>https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/</link><guid>https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/</guid><pubDate>Sun, 11 Aug 2024 12:00:00 GMT</pubDate><description>Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.</description></item>
-<item><title>Create Helper Modules with Azure Bicep</title><link>https://whitmore.io/posts/create-helper-modules-with-azure-bicep/</link><guid>https://whitmore.io/posts/create-helper-modules-with-azure-bicep/</guid><pubDate>Sun, 16 Jun 2024 12:00:00 GMT</pubDate><description>Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.</description></item>
-</channel></rss>

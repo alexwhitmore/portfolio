@@ -2,9 +2,7 @@
 date: 2024-06-16
 description: "Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions."
 tags: [bicep, arm, azure]
-cover: "[[Pictures/bicep.webp]]"
 ---
-
 
 ## What is Azure Bicep?
 
@@ -32,13 +30,11 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-06-01' = {
 }
 ```
 
-A Bicep resource used for deploying a Standard Azure Storage Account.
-
----
+A Bicep resource that deploys a standard Azure Storage account.
 
 ## What are Bicep modules?
 
-Modules are Bicep files that are deployed from another Bicep file which improve the readability of your code by encapsulating complex details of your deployment. Modules also unlock the ability to reuse code for different deployments. To learn more, you can [read the documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules).
+Modules are Bicep files deployed from another Bicep file. They make your code easier to read by wrapping up the details of a deployment, and they let you reuse code across deployments. The [documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules) covers them in depth.
 
 ```bicep
 // main.bicep
@@ -53,19 +49,17 @@ module storageAccountModule '../storage-account.bicep' = {
 }
 ```
 
-Basic syntax for defining a Storage Account module - the above snippet is directly consuming the resource from `storage-account.bicep`.
-
----
+The basic syntax for a Storage Account module. The snippet uses the resource from `storage-account.bicep` directly.
 
 ## Why should I use modules?
 
-Bicep modules will improve readability, reusability, and flatten your files. If this wasn't reason enough, you can create _helper modules_. A helper module is a Bicep module that does not deploy any Azure resources, but it can assist you with repetitive tasks where you may need formatted values.
+Modules make your files easier to read, easier to reuse and flatter. They also let you create _helper modules_. A helper module is a Bicep module that does not deploy any Azure resources, but it can assist you with repetitive tasks where you may need formatted values.
 
-This is helpful when you need certain values throughout your code base. Some examples are IP addresses, dates, and resource naming conventions. These values require a certain format and are frequently and as your code base grows, the more places you need to use them.
+This helps when you need the same values throughout your code base, such as IP addresses, dates and resource naming conventions. These values need a certain format, and the more your code base grows, the more places need them.
 
 ## Problem
 
-Let's take IP addresses as an example. IP addresses require a certain format which is not always consistent between resources, which creates a challenge to manage your infrastructure. An incorrect format can result in deployment errors or connectivity issues, causing potential downtime. For example:
+Take IP addresses as an example. Each resource expects them in its own format, which makes infrastructure harder to manage. An incorrect format can result in deployment errors or connectivity issues, causing potential downtime. For example:
 
 ```bicep
 module storageAccountModule '../storage-account.bicep' = {
@@ -88,7 +82,7 @@ module storageAccountModule '../storage-account.bicep' = {
 
 The `IPRule` arrays are made up of objects with two values inside: **action** and **value**. Action is the action of the IP rule which has a type of `'Allow' | 'Deny'`, and value specifies the IP or IP range in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) format.
 
-The previous IP address configuration is of course valid for storage accounts, but this wouldn't work for something like CosmosDB.
+That configuration is valid for storage accounts, but it doesn't work for Cosmos DB:
 
 ```bicep
 // main.bicep
@@ -107,7 +101,7 @@ module cosmos '../cosmos.bicep' = {
 }
 ```
 
-Within `IPRule` only `ipAddressOrRange` is valid.
+Here, `ipAddressOrRange` is the only valid field in `IPRule`.
 
 ## Solution
 
@@ -167,8 +161,6 @@ module cosmos '../cosmos.bicep' = {
 }
 ```
 
----
-
 ## Summary
 
-Bicep modules are handy for improving readability and reusability in your code, but are also a powerful tool for repetitive tasks and enforcing consistency in your infrastructure. These helpers allow you to define a consistent formatting one time which can then be used everywhere.
+Bicep modules make code easier to read and reuse, and they are also a good tool for repetitive tasks and for keeping your infrastructure consistent. A helper module lets you define a format once and use it everywhere.

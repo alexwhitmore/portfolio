@@ -2,13 +2,14 @@
 publish: true
 ---
 
-# hey, I'm alex
+# Alex Whitmore
 
-I’m a developer specializing in DevOps, cloud technologies, and problem-solving. Currently, I work as a Senior Engineer at a Fortune 500 company, where I build infrastructure, manage systems, and assist with release management.
+I'm a developer who works on DevOps and cloud infrastructure. I'm a Senior Engineer at a Fortune 500 company, where I build infrastructure, manage systems and help with release management. Outside work I'm usually climbing, hiking, camping or biking.
 
-Find me on [LinkedIn](https://www.linkedin.com/in/a-whitmore/) and [GitHub](https://github.com/alexwhitmore).
-
-```posts
-title: Posts
-limit: 10
+```links
+items:
+  - label: GitHub
+    url: https://github.com/alexwhitmore
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/a-whitmore/
 ```

@@ -1,10 +1,13 @@
 ---
 publish: true
-description: "Learn more about my background in DevOps, cloud technologies, and my journey as a Senior Engineer at a Fortune 500 company."
+description: "My background in DevOps and cloud infrastructure, and what I do outside work."
 ---
 
 # About
 
-Hi, I’m Alex Whitmore. A Senior Engineer at a Fortune 500 company. I try spending all my free time outdoors whether it's rock climbing, hiking, camping, or biking.
+I'm Alex Whitmore, a Senior Engineer at a Fortune 500 company. I work on DevOps and cloud infrastructure: building infrastructure, managing systems and helping with release management.
 
-![A picture of Alex Whitmore at the top of a Colorado mountain called Gray's Peak.](Pictures/grays-peak.jpg)
+I spend as much free time as I can outdoors, rock climbing, hiking, camping or biking.
+
+![Alex at the top of Grays Peak, Colorado](Pictures/grays-peak.jpg)
+

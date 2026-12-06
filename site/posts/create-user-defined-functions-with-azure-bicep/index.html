@@ -4,40 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Create User Defined Functions with Azure Bicep · Alex Whitmore</title>
-<meta name="description" content="Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.">
+<meta name="description" content="Write your own Bicep functions to keep repeated logic consistent, and how they replaced my helper modules.">
 <link rel="canonical" href="https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/">
 <meta property="og:site_name" content="Alex Whitmore">
 <meta property="og:title" content="Create User Defined Functions with Azure Bicep">
-<meta property="og:description" content="Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.">
+<meta property="og:description" content="Write your own Bicep functions to keep repeated logic consistent, and how they replaced my helper modules.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/">
-<meta property="og:image" content="https://whitmore.io/assets/bicep.5c597f9a49.webp">
+<meta property="og:image" content="https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/card.d05f9465.png">
 <meta property="article:published_time" content="2024-08-11">
 <meta property="article:tag" content="bicep">
 <meta property="article:tag" content="arm">
 <meta property="article:tag" content="azure">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Create User Defined Functions with Azure Bicep">
-<meta name="twitter:description" content="Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.">
-<meta name="twitter:image" content="https://whitmore.io/assets/bicep.5c597f9a49.webp">
+<meta name="twitter:description" content="Write your own Bicep functions to keep repeated logic consistent, and how they replaced my helper modules.">
+<meta name="twitter:image" content="https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/card.d05f9465.png">
 <meta name="author" content="Alex Whitmore">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Create User Defined Functions with Azure Bicep","description":"Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.","datePublished":"2024-08-11","author":{"@type":"Person","name":"Alex Whitmore"},"image":"https://whitmore.io/assets/bicep.webp","mainEntityOfPage":"https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/","keywords":"bicep, arm, azure"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Create User Defined Functions with Azure Bicep","description":"Write your own Bicep functions to keep repeated logic consistent, and how they replaced my helper modules.","datePublished":"2024-08-11","author":{"@type":"Person","name":"Alex Whitmore"},"image":"https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/card.d05f9465.png","mainEntityOfPage":"https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/","keywords":"bicep, arm, azure"}</script>
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="Hatch">
-<link rel="icon" href="../../assets/diamond.86329c89c2.svg">
+<link rel="icon" href="../../favicon.f7456137.svg">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.33386c73.png">
 <meta name="hatch-root" content="../../">
 <script src="../../mode.76eea63a88.js"></script>
-<link rel="stylesheet" href="../../site.597e5e722c.css">
+<link rel="stylesheet" href="../../site.5035024ab9.css">
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href]:not([href*=':'], [href^='//'], [href^='#'], [href*='__'], [href$='.md' i], [href$='.xml' i], [href$='.json' i], [href$='.txt' i], [href$='.pdf' i], [href$='.zip' i], [href$='.csv' i], [href$='.png' i], [href$='.jpg' i], [href$='.jpeg' i], [href$='.gif' i], [href$='.webp' i], [href$='.avif' i], [href$='.svg' i], [href$='.mp4' i], [href$='.webm' i], [href$='.mov' i], [href$='.mp3' i], [href$='.wav' i], [href$='.ogg' i], [href$='.m4a' i], [rel~=nofollow], [download], [target])"},"eagerness":"moderate"}]}</script>
-<link rel="alternate" type="application/rss+xml" title="Alex Whitmore" href="../../feed.xml">
+
 </head>
-<body class="kind-blog">
+<body class="kind-portfolio">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="../../"><img class="brand-logo logo-light" src="../../assets/diamond.86329c89c2.svg" alt="" width="24" height="24"><img class="brand-logo logo-dark" src="../../assets/diamond-dark.39cf907495.svg" alt="" width="24" height="24">Alex Whitmore</a>
+  <a class="brand" href="../../">Alex Whitmore</a>
   
-  <nav aria-label="Site"><a href="../../posts/">Posts</a><a href="../../tags/">Tags</a><a href="../../about/">About</a></nav>
-  <button class="search-open" type="button" aria-haspopup="dialog" data-root="../../">Search <kbd>/</kbd></button>
+  <nav aria-label="Site"><a href="../../#work">Work</a><a href="../../posts/">Writing</a><a href="../../about/">About</a></nav>
+  
   <button type="button" class="mode-toggle" data-theme-toggle aria-label="Switch between light and dark"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></svg></button>
 </header>
 <div class="frame">
@@ -45,75 +46,75 @@
 
 <main id="main" tabindex="-1">
 <article class="note post has-toc">
-<header class="note-head"><img class="cover" alt="" src="../../assets/bicep.5c597f9a49.webp" srcset="../../assets/bicep.5c597f9a49.webp 576w" sizes="(max-width: 760px) 100vw, 720px" width="576" height="438" decoding="async"><h1>Create User Defined Functions with Azure Bicep</h1><p class="meta"><time datetime="2024-08-11">Aug 11, 2024</time> · <span class="reading-time">4 min read</span> · <a class="tag" href="../../tags/bicep/">#bicep</a> <a class="tag" href="../../tags/arm/">#arm</a> <a class="tag" href="../../tags/azure/">#azure</a></p></header>
-<nav class="post-toc is-inline" aria-label="On this page" data-toc><div class="toc-in"><p class="toc-title">On this page</p><ul><li class="l2"><a href="#what-is-azure-bicep"><span class="toc-text">What is Azure Bicep?</span></a></li><li class="l2"><a href="#what-are-user-defined-functions"><span class="toc-text">What are user-defined functions?</span></a></li><li class="l2"><a href="#limitations"><span class="toc-text">Limitations</span></a></li><li class="l2"><a href="#your-first-function"><span class="toc-text">Your first function</span></a></li><li class="l2"><a href="#examples"><span class="toc-text">Examples</span></a></li><li class="l2"><a href="#what-i-did-before-functions"><span class="toc-text">What I Did Before Functions</span></a></li><li class="l2"><a href="#how-im-using-functions-today"><span class="toc-text">How I&#39;m Using Functions Today</span></a></li><li class="l2"><a href="#conclusion"><span class="toc-text">Conclusion</span></a></li></ul></div></nav><div class="prose">
+<header class="note-head"><h1>Create User Defined Functions with Azure Bicep</h1><p class="meta"><time datetime="2024-08-11">Aug 11, 2024</time> · <span class="reading-time">4 min read</span></p></header>
+<nav class="post-toc is-rail" aria-label="On this page" data-toc><div class="toc-in"><p class="toc-title">On this page</p><ul><li class="l2"><a href="#what-is-azure-bicep"><span class="toc-text">What is Azure Bicep?</span></a></li><li class="l2"><a href="#what-are-user-defined-functions"><span class="toc-text">What are user-defined functions?</span></a></li><li class="l2"><a href="#limitations"><span class="toc-text">Limitations</span></a></li><li class="l2"><a href="#your-first-function"><span class="toc-text">Your first function</span></a></li><li class="l2"><a href="#examples"><span class="toc-text">Examples</span></a></li><li class="l2"><a href="#what-i-did-before-functions"><span class="toc-text">What I did before functions</span></a></li><li class="l2"><a href="#how-i-use-functions-today"><span class="toc-text">How I use functions today</span></a></li><li class="l2"><a href="#conclusion"><span class="toc-text">Conclusion</span></a></li></ul></div></nav><div class="prose">
 <h2 id="what-is-azure-bicep"><a class="anchor" href="#what-is-azure-bicep" aria-hidden="true" tabindex="-1">#</a>What is Azure Bicep?</h2>
 <p><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep" rel="noopener" class="external">Bicep</a> is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.</p>
-<p><strong>Note: Bicep CLI version 0.26.X or higher is required to use this feature.</strong></p>
+<p>You need Bicep CLI 0.26 or newer to use user-defined functions.</p>
 <h2 id="what-are-user-defined-functions"><a class="anchor" href="#what-are-user-defined-functions" aria-hidden="true" tabindex="-1">#</a>What are user-defined functions?</h2>
-<p>Different than the <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-functions" rel="noopener" class="external">standard Bicep functions</a> that are available by default in your Bicep files, user-defined functions are custom made function created by you. They are useful for when you have complicated expressions used repeatedly in your Bicep files and you need to enforce consistent logic.</p>
+<p>Unlike the <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-functions" rel="noopener" class="external">standard Bicep functions</a> that every Bicep file can use, user-defined functions are ones you write yourself. They help when a complicated expression repeats across your Bicep files and the logic has to stay consistent.</p>
 <h2 id="limitations"><a class="anchor" href="#limitations" aria-hidden="true" tabindex="-1">#</a>Limitations</h2>
 <ul><li>The function can&#39;t access variables.</li><li>The function can only use parameters that are defined in the function.</li><li>The function can&#39;t use the reference function or any of the list functions.</li><li>Parameters for the function can&#39;t have default values.</li></ul>
 <h2 id="your-first-function"><a class="anchor" href="#your-first-function" aria-hidden="true" tabindex="-1">#</a>Your first function</h2>
-<pre data-lang="bicep"><code class="language-bicep">// main.bicep
-// user-defined functions structure
-func &lt;user-defined-function-name&gt; (&lt;argument-name&gt; &lt;data-type&gt;, &lt;argument-name&gt; &lt;data-type&gt;, ...) &lt;function-data-type&gt; =&gt; &lt;expression&gt;
+<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
+<span class="tok-comment">// user-defined functions structure</span>
+<span class="tok-keyword">func</span> &lt;user-defined-function-name&gt; (&lt;argument-name&gt; &lt;data-<span class="tok-keyword">type</span>&gt;, &lt;argument-name&gt; &lt;data-<span class="tok-keyword">type</span>&gt;, ...) &lt;function-data-<span class="tok-keyword">type</span>&gt; =&gt; &lt;expression&gt;
 
-func myFirstFunction (message string) string =&gt; 'Your first message is ${message}'
+<span class="tok-keyword">func</span> <span class="tok-function">myFirstFunction</span> (message <span class="tok-type">string</span>) <span class="tok-type">string</span> =&gt; <span class="tok-string">'Your first message is ${message}'</span>
 
-output myFirstFunctionOutput string = myFirstFunction('Hello, World!')</code></pre>
+<span class="tok-keyword">output</span> myFirstFunctionOutput <span class="tok-type">string</span> = <span class="tok-function">myFirstFunction</span>(<span class="tok-string">'Hello, World!'</span>)</code></pre>
 <p>The output:</p>
-<div class="table"><table><thead><tr><th style="text-align:left">Function name</th><th style="text-align:left">Argument type</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left">myFirstFunction</td><td style="text-align:left">String</td><td style="text-align:left">Your first message is: Hello, World!</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th style="text-align:left">Function name</th><th style="text-align:left">Argument type</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left">myFirstFunction</td><td style="text-align:left">string</td><td style="text-align:left">Your first message is Hello, World!</td></tr></tbody></table></div>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true" tabindex="-1">#</a>Examples</h2>
 <p>Here&#39;s a practical example of a user-defined function that generates network configurations based on the deployment environment:</p>
-<pre data-lang="bicep"><code class="language-bicep">// network-config.bicep
+<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// network-config.bicep</span>
 
-@description('Generates network configuration based on environment.')
-func getNetworkConfig(env string) object {
-  var baseConfig = {
-    addressPrefix: '10.0.0.0/16'
-    subnets: [
+<span class="tok-function">@description</span>(<span class="tok-string">'Generates network configuration based on environment.'</span>)
+<span class="tok-keyword">func</span> <span class="tok-function">getNetworkConfig</span>(env <span class="tok-type">string</span>) <span class="tok-type">object</span> {
+  <span class="tok-keyword">var</span> baseConfig = {
+    <span class="tok-property">addressPrefix</span>: <span class="tok-string">'10.0.0.0/16'</span>
+    <span class="tok-property">subnets</span>: [
       {
-        name: 'default'
-        addressPrefix: '10.0.0.0/24'
+        <span class="tok-property">name</span>: <span class="tok-string">'default'</span>
+        <span class="tok-property">addressPrefix</span>: <span class="tok-string">'10.0.0.0/24'</span>
       }
       {
-        name: 'AzureBastionSubnet'
-        addressPrefix: '10.0.1.0/27'
+        <span class="tok-property">name</span>: <span class="tok-string">'AzureBastionSubnet'</span>
+        <span class="tok-property">addressPrefix</span>: <span class="tok-string">'10.0.1.0/27'</span>
       }
     ]
   }
 
-  return env == 'Production' ? union(baseConfig, {
-    ddosProtection: true
-    firewallRules: [
+  return env == <span class="tok-string">'Production'</span> ? <span class="tok-function">union</span>(baseConfig, {
+    <span class="tok-property">ddosProtection</span>: <span class="tok-number">true</span>
+    <span class="tok-property">firewallRules</span>: [
       {
-        name: 'AllowCorporate'
-        startIpAddress: '203.0.113.0'
-        endIpAddress: '203.0.113.255'
+        <span class="tok-property">name</span>: <span class="tok-string">'AllowCorporate'</span>
+        <span class="tok-property">startIpAddress</span>: <span class="tok-string">'203.0.113.0'</span>
+        <span class="tok-property">endIpAddress</span>: <span class="tok-string">'203.0.113.255'</span>
       }
     ]
   }) : baseConfig
 }</code></pre>
 <p>This function takes an environment parameter and returns a different network configuration based on whether it&#39;s a production environment or not.</p>
 <p>Here&#39;s how you would use this function in your main Bicep file:</p>
-<pre data-lang="bicep"><code class="language-bicep">// main.bicep
+<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
 
-param environment string = 'Production'
-var vnetConfig = getNetworkConfig(environment)
+<span class="tok-keyword">param</span> environment <span class="tok-type">string</span> = <span class="tok-string">'Production'</span>
+<span class="tok-keyword">var</span> vnetConfig = <span class="tok-function">getNetworkConfig</span>(environment)
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-03-01' = {
-  name: 'myVNet'
-  location: location
-  properties: {
-    addressSpace: {
-      addressPrefixes: [
-        vnetConfig.addressPrefix
+<span class="tok-keyword">resource</span> virtualNetwork <span class="tok-string">'Microsoft.Network/virtualNetworks@2021-03-01'</span> = {
+  <span class="tok-property">name</span>: <span class="tok-string">'myVNet'</span>
+  <span class="tok-property">location</span>: location
+  <span class="tok-property">properties</span>: {
+    <span class="tok-property">addressSpace</span>: {
+      <span class="tok-property">addressPrefixes</span>: [
+        vnetConfig.<span class="tok-property">addressPrefix</span>
       ]
     }
-    subnets: vnetConfig.subnets
-    ddosProtectionPlan: {
-      id: vnetConfig.ddosProtection ? ddosProtectionPlan.id : null
+    <span class="tok-property">subnets</span>: vnetConfig.<span class="tok-property">subnets</span>
+    <span class="tok-property">ddosProtectionPlan</span>: {
+      <span class="tok-property">id</span>: vnetConfig.<span class="tok-property">ddosProtection</span> ? ddosProtectionPlan.<span class="tok-property">id</span> : <span class="tok-number">null</span>
     }
   }
 }</code></pre>
@@ -156,87 +157,87 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-03-01' = {
   ]
 }</code></pre>
 <p>This example demonstrates how user-defined functions can help manage environment-specific configurations efficiently, reducing code duplication and potential errors.</p>
-<h2 id="what-i-did-before-functions"><a class="anchor" href="#what-i-did-before-functions" aria-hidden="true" tabindex="-1">#</a>What I Did Before Functions</h2>
-<p>Before the introduction of user-defined functions in Bicep, I relied on what I called <a href="https://www.whitmore.io/posts/bicep-helper-modules/" rel="noopener" class="external">helper modules</a>. This approach involved creating a separate Bicep file as a module, outputting the result, and using it throughout my codebase. Here&#39;s a quick example:</p>
-<pre data-lang="bicep"><code class="language-bicep">// helper.bicep
+<h2 id="what-i-did-before-functions"><a class="anchor" href="#what-i-did-before-functions" aria-hidden="true" tabindex="-1">#</a>What I did before functions</h2>
+<p>Before the introduction of user-defined functions in Bicep, I relied on what I called <a href="../../posts/create-helper-modules-with-azure-bicep/" class="internal">helper modules</a>. This approach involved creating a separate Bicep file as a module, outputting the result, and using it throughout my codebase. Here&#39;s a quick example:</p>
+<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// helper.bicep</span>
 
-var whiteListedIps = [
+<span class="tok-keyword">var</span> whiteListedIps = [
   {
-    Name: 'Rule1'
-    CIDR: '192.0.2.0/24'
-    StartIP: '192.0.2.0'
-    EndIP: '192.0.2.255'
+    <span class="tok-property">Name</span>: <span class="tok-string">'Rule1'</span>
+    <span class="tok-property">CIDR</span>: <span class="tok-string">'192.0.2.0/24'</span>
+    <span class="tok-property">StartIP</span>: <span class="tok-string">'192.0.2.0'</span>
+    <span class="tok-property">EndIP</span>: <span class="tok-string">'192.0.2.255'</span>
   }
 ]
 
-var cosmosFormat = [for address in whiteListedIps: {
-  ipAddressOrRange: address.CIDR
+<span class="tok-keyword">var</span> cosmosFormat = [<span class="tok-keyword">for</span> address <span class="tok-keyword">in</span> <span class="tok-property">whiteListedIps</span>: {
+  <span class="tok-property">ipAddressOrRange</span>: address.<span class="tok-property">CIDR</span>
 }]
 
-output cosmosFormat array = cosmosFormat</code></pre>
+<span class="tok-keyword">output</span> cosmosFormat <span class="tok-type">array</span> = cosmosFormat</code></pre>
 <p>The usage in the main file would look like this:</p>
-<pre data-lang="bicep"><code class="language-bicep">// main.bicep
+<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
 
-module ipRangeHelper 'helper.bicep' = {
-  name: 'ip-ranges'
+<span class="tok-keyword">module</span> ipRangeHelper <span class="tok-string">'helper.bicep'</span> = {
+  <span class="tok-property">name</span>: <span class="tok-string">'ip-ranges'</span>
 }
 
-module cosmos '../cosmos.bicep' = {
-  name: 'cosmosDeploy'
-  params: {
-    cosmosAccountName: cosmosAccountName
-    ipRules: ipRangeHelper.outputs.cosmosFormat
+<span class="tok-keyword">module</span> cosmos <span class="tok-string">'../cosmos.bicep'</span> = {
+  <span class="tok-property">name</span>: <span class="tok-string">'cosmosDeploy'</span>
+  <span class="tok-property">params</span>: {
+    <span class="tok-property">cosmosAccountName</span>: cosmosAccountName
+    <span class="tok-property">ipRules</span>: ipRangeHelper.<span class="tok-property">outputs</span>.<span class="tok-property">cosmosFormat</span>
   }
 }</code></pre>
 <p>This approach served me well for years, and it still has its merits. Some benefits of using helper modules include:</p>
 <ul><li>The ability to encapsulate complex logic and include resource definitions if needed.</li><li>The flexibility to return multiple outputs of various types.</li></ul>
-<p>However, user-defined functions offer several advantages over custom modules:</p>
+<p>User-defined functions have several advantages over helper modules:</p>
 <ul><li>Faster execution, as functions are evaluated during template compilation rather than at deployment time.</li><li>Easy parameterization and use within the same file, eliminating the need for a separate deployment scope.</li><li>Ideal for simple, repetitive logic that doesn&#39;t involve resource creation.</li></ul>
 <p>While both approaches have their place, the introduction of user-defined functions has significantly streamlined many of our common tasks in Bicep.</p>
-<h2 id="how-im-using-functions-today"><a class="anchor" href="#how-im-using-functions-today" aria-hidden="true" tabindex="-1">#</a>How I&#39;m Using Functions Today</h2>
-<p>I&#39;ve recently transitioned from custom helper modules to user-defined functions for all our helper logic. This change has been particularly beneficial for handling structured IP range inputs, which are required by many of our resources but often in different formats.</p>
-<pre data-lang="bicep"><code class="language-bicep">// ip-range-helper.bicep
+<h2 id="how-i-use-functions-today"><a class="anchor" href="#how-i-use-functions-today" aria-hidden="true" tabindex="-1">#</a>How I use functions today</h2>
+<p>I&#39;ve moved all our helper logic from helper modules to user-defined functions. This change has been particularly beneficial for handling structured IP range inputs, which are required by many of our resources but often in different formats.</p>
+<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// ip-range-helper.bicep</span>
 
-var whiteListedIps = [
+<span class="tok-keyword">var</span> whiteListedIps = [
   {
-    Name: 'Rule1'
-    CIDR: '192.0.2.0/24'
-    StartIP: '192.0.2.0'
-    EndIP: '192.0.2.255'
+    <span class="tok-property">Name</span>: <span class="tok-string">'Rule1'</span>
+    <span class="tok-property">CIDR</span>: <span class="tok-string">'192.0.2.0/24'</span>
+    <span class="tok-property">StartIP</span>: <span class="tok-string">'192.0.2.0'</span>
+    <span class="tok-property">EndIP</span>: <span class="tok-string">'192.0.2.255'</span>
   }
 ]
 
-@export()
-func cosmosIpFormat() array =&gt; [for address in whiteListedIps: {
-  ipAddressOrRange: address.CIDR
+<span class="tok-function">@export</span>()
+<span class="tok-keyword">func</span> <span class="tok-function">cosmosIpFormat</span>() <span class="tok-type">array</span> =&gt; [<span class="tok-keyword">for</span> address <span class="tok-keyword">in</span> <span class="tok-property">whiteListedIps</span>: {
+  <span class="tok-property">ipAddressOrRange</span>: address.<span class="tok-property">CIDR</span>
 }]
 
-@export()
-func storageIpFormat() array =&gt; [for address in whiteListedIps: {
-  value: address.CIDR
-  action: 'Allow'
+<span class="tok-function">@export</span>()
+<span class="tok-keyword">func</span> <span class="tok-function">storageIpFormat</span>() <span class="tok-type">array</span> =&gt; [<span class="tok-keyword">for</span> address <span class="tok-keyword">in</span> <span class="tok-property">whiteListedIps</span>: {
+  <span class="tok-property">value</span>: address.<span class="tok-property">CIDR</span>
+  <span class="tok-property">action</span>: <span class="tok-string">'Allow'</span>
 }]</code></pre>
 <p>Here&#39;s an example of how we use these functions:</p>
-<pre data-lang="bicep"><code class="language-bicep">// main.bicep
+<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
 
-import { cosmosIpFormat, storageIpFormat } from 'ip-range-helper.bicep'
+<span class="tok-keyword">import</span> { cosmosIpFormat, storageIpFormat } from <span class="tok-string">'ip-range-helper.bicep'</span>
 
-module storageAccountModule '../storage-account.bicep' = {
-  name: 'storageDeploy'
-  params: {
-    storageAccountName: storageAccountName
-    networkAcls: {
-      defaultAction: 'deny'
-      ipRules: storageIpFormat()
+<span class="tok-keyword">module</span> storageAccountModule <span class="tok-string">'../storage-account.bicep'</span> = {
+  <span class="tok-property">name</span>: <span class="tok-string">'storageDeploy'</span>
+  <span class="tok-property">params</span>: {
+    <span class="tok-property">storageAccountName</span>: storageAccountName
+    <span class="tok-property">networkAcls</span>: {
+      <span class="tok-property">defaultAction</span>: <span class="tok-string">'deny'</span>
+      <span class="tok-property">ipRules</span>: <span class="tok-function">storageIpFormat</span>()
     }
   }
 }
 
-module cosmos '../cosmos.bicep' = {
-  name: 'cosmosDeploy'
-  params: {
-    cosmosAccountName: cosmosAccountName
-    ipRules: cosmosIpFormat()
+<span class="tok-keyword">module</span> cosmos <span class="tok-string">'../cosmos.bicep'</span> = {
+  <span class="tok-property">name</span>: <span class="tok-string">'cosmosDeploy'</span>
+  <span class="tok-property">params</span>: {
+    <span class="tok-property">cosmosAccountName</span>: cosmosAccountName
+    <span class="tok-property">ipRules</span>: <span class="tok-function">cosmosIpFormat</span>()
   }
 }</code></pre>
 <p>The outputs from these functions are:</p>
@@ -257,14 +258,14 @@ module cosmos '../cosmos.bicep' = {
 <p>As you can see, while the IP addresses are the same, each resource requires a different format with different parameter names. This variation in required formats makes it an ideal use case for helper functions, allowing us to maintain consistency and reduce errors in our deployments.</p>
 <h2 id="conclusion"><a class="anchor" href="#conclusion" aria-hidden="true" tabindex="-1">#</a>Conclusion</h2>
 <p>User-defined functions in Bicep provide a powerful way to reduce code duplication and enforce consistent logic within your infrastructure-as-code. They offer the flexibility to create both simple and complex functions, allowing you to encapsulate logic as needed.</p>
-<p>By using functions instead of custom modules, you can achieve the same benefits of code reuse and consistency while avoiding the additional overhead associated with module deployment. This approach makes them more efficient and easier to maintain.</p>
+<p>By using functions instead of helper modules, you can achieve the same benefits of code reuse and consistency while avoiding the additional overhead associated with module deployment. This approach makes them more efficient and easier to maintain.</p>
 </div>
 <nav class="pager" aria-label="More pages"><a class="prev" href="../../posts/create-helper-modules-with-azure-bicep/"><small>Older</small>Create Helper Modules with Azure Bicep</a></nav>
 </article>
 </main>
 
 </div>
-<footer class="foot"><span>© Alex Whitmore</span><span>Made with <a href="https://github.com/alexwhitmore/hatchmd" rel="noopener">Hatch</a></span></footer>
-<script src="../../search.5e8f615e30.js" defer></script><script src="../../toc.4dae4424b3.js" defer></script><script src="../../blocks.eb9c14a10e.js" defer></script><script src="../../pictures.bc071f5009.js" defer></script>
+<footer class="foot"><span>© Alex Whitmore</span><nav class="foot-links" aria-label="Footer"><a href="https://github.com/alexwhitmore" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/a-whitmore/" rel="noopener">LinkedIn</a><a href="../../feed.xml">RSS</a></nav><span>Made with <a href="https://github.com/alexwhitmore/hatchmd" rel="noopener">Hatch</a></span></footer>
+<script src="../../toc.4dae4424b3.js" defer></script><script src="../../blocks.eb9c14a10e.js" defer></script>
 </body>
 </html>

@@ -1,47 +1,63 @@
 {
   "title": "Alex Whitmore",
   "author": "Alex Whitmore",
-  "description": "Experienced DevOps and cloud technologies developer currently working as a Senior Engineer at a Fortune 500 company. Specializing in building infrastructure, managing systems, and release management.",
+  "description": "Alex Whitmore is a Senior Engineer working on DevOps and cloud infrastructure, and the maker of Hatch.",
   "url": "https://whitmore.io/",
-  "kind": "blog",
+  "kind": "portfolio",
   "folders": [
     "Posts",
+    "Projects",
     "Pictures"
   ],
   "home": "index.md",
-  "logo": "Pictures/diamond.svg",
   "template": "hatch",
   "style": {
     "font": {
-      "body": "mono",
-      "headings": "mono"
+      "body": "sans",
+      "headings": "sans"
     },
-    "size": 14,
-    "leading": 1.7,
-    "width": 704,
+    "size": 16,
+    "leading": 1.65,
+    "width": 640,
     "align": "center",
     "header": "plain",
-    "logoSize": 24,
-    "search": "show",
     "themeToggle": "show",
+    "hero": "show",
     "posts": "columns",
+    "postsLabel": "Writing",
+    "labels": "quiet",
     "readingTime": "show",
-    "toc": "inline",
-    "links": "underline",
-    "code": "outline",
-    "radius": 4,
+    "toc": "rail",
+    "links": "subtle",
+    "code": "fill",
+    "radius": 10,
+    "hover": "underline",
+    "pager": "plain",
     "type": {
       "title": {
-        "size": 24,
-        "weight": 600
+        "size": 30,
+        "weight": 650,
+        "tracking": -0.02
       },
       "brand": {
-        "size": 20,
-        "weight": 700
+        "size": 15,
+        "weight": 600
+      },
+      "nav": {
+        "size": 14
+      },
+      "meta": {
+        "font": "mono",
+        "size": 13,
+        "color": "faint"
       },
       "label": {
-        "size": 20,
-        "weight": 600
+        "size": 13,
+        "weight": 500,
+        "color": "muted"
+      },
+      "code": {
+        "size": 13.5
       },
       "homeBody": {
         "color": "text"
@@ -49,20 +65,33 @@
     },
     "colors": {
       "light": {
-        "bg": "#fafafa",
-        "text": "#22272a",
-        "accent": "#cb2a42"
+        "bg": "#fbfbfa",
+        "text": "#1c1c1a",
+        "accent": "#2f6f4f"
       },
       "dark": {
-        "bg": "#1d1f20",
-        "text": "#c8c9cb",
-        "accent": "#29bc89"
+        "bg": "#111311",
+        "text": "#e6e7e3",
+        "accent": "#8fd0aa"
       }
-    },
-    "labels": "heading"
+    }
   },
   "footer": {
-    "credit": true
+    "credit": true,
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/alexwhitmore"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/a-whitmore/"
+      },
+      {
+        "label": "RSS",
+        "url": "feed.xml"
+      }
+    ]
   },
   "redirects": [
     {
@@ -74,5 +103,5 @@
       "to": "/posts/create-helper-modules-with-azure-bicep/"
     }
   ],
-  "logoDark": "Pictures/diamond-dark.svg"
+  "transitions": true
 }
