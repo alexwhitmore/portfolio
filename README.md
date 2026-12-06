@@ -1,6 +1,6 @@
 # whitmore.io
 
-My personal site, built with [Hatch](https://github.com/alexwhitmore/hatch). The pages are plain Markdown, `.hatch/site.json` holds the settings, and `site/` is the built output.
+My personal site, built with [Hatch](https://github.com/alexwhitmore/hatchmd). The pages are plain Markdown, `.hatch/site.json` holds the settings, and `site/` is the built output.
 
 Rebuild:
 

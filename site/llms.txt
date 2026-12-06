@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [About](https://whitmore-io.pages.dev/about/): Learn more about my background in DevOps, cloud technologies, and my journey as a Senior Engineer at a Fortune 500 company.
-- [hey, I'm alex](https://whitmore-io.pages.dev/): I’m a developer specializing in DevOps, cloud technologies, and problem-solving. Currently, I work as a Senior Engineer at a Fortune 500 company, where I build infrastructure,…
-- [Create Helper Modules with Azure Bicep](https://whitmore-io.pages.dev/posts/create-helper-modules-with-azure-bicep/): Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.
-- [Create User Defined Functions with Azure Bicep](https://whitmore-io.pages.dev/posts/create-user-defined-functions-with-azure-bicep/): Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.
+- [About](https://whitmore.io/about/): Learn more about my background in DevOps, cloud technologies, and my journey as a Senior Engineer at a Fortune 500 company.
+- [hey, I'm alex](https://whitmore.io/): I’m a developer specializing in DevOps, cloud technologies, and problem-solving. Currently, I work as a Senior Engineer at a Fortune 500 company, where I build infrastructure,…
+- [Create Helper Modules with Azure Bicep](https://whitmore.io/posts/create-helper-modules-with-azure-bicep/): Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.
+- [Create User Defined Functions with Azure Bicep](https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/): Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.

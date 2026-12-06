@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://whitmore-io.pages.dev/sitemap.xml
+Sitemap: https://whitmore.io/sitemap.xml
