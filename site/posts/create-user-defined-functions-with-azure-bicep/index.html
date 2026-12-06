@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.33386c73.png">
 <meta name="hatch-root" content="../../">
 <script src="../../mode.76eea63a88.js"></script>
-<link rel="stylesheet" href="../../site.bcad34ad46.css">
+<link rel="stylesheet" href="../../site.20f26912ff.css">
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href]:not([href*=':'], [href^='//'], [href^='#'], [href*='__'], [href$='.md' i], [href$='.xml' i], [href$='.json' i], [href$='.txt' i], [href$='.pdf' i], [href$='.zip' i], [href$='.csv' i], [href$='.png' i], [href$='.jpg' i], [href$='.jpeg' i], [href$='.gif' i], [href$='.webp' i], [href$='.avif' i], [href$='.svg' i], [href$='.mp4' i], [href$='.webm' i], [href$='.mov' i], [href$='.mp3' i], [href$='.wav' i], [href$='.ogg' i], [href$='.m4a' i], [rel~=nofollow], [download], [target])"},"eagerness":"moderate"}]}</script>
 <link rel="alternate" type="application/rss+xml" title="Alex Whitmore" href="../../feed.xml">
 </head>
@@ -53,20 +53,17 @@
 <h2 id="limitations"><a class="anchor" href="#limitations" aria-hidden="true" tabindex="-1">#</a>Limitations</h2>
 <ul><li>The function can&#39;t access variables.</li><li>The function can only use parameters that are defined in the function.</li><li>The function can&#39;t use the reference function or any of the list functions.</li><li>Parameters for the function can&#39;t have default values.</li></ul>
 <h2 id="your-first-function"><a class="anchor" href="#your-first-function" aria-hidden="true" tabindex="-1">#</a>Your first function</h2>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
-<span class="tok-comment">// user-defined functions structure</span>
-<span class="tok-keyword">func</span> &lt;user-defined-function-name&gt; (&lt;argument-name&gt; &lt;data-<span class="tok-keyword">type</span>&gt;, &lt;argument-name&gt; &lt;data-<span class="tok-keyword">type</span>&gt;, ...) &lt;function-data-<span class="tok-keyword">type</span>&gt; =&gt; &lt;expression&gt;
+<figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// user-defined functions structure</span>
+<span class="tok-keyword">func</span> &lt;name&gt; (&lt;argument&gt; &lt;<span class="tok-keyword">type</span>&gt;, ...) &lt;return-<span class="tok-keyword">type</span>&gt; =&gt; &lt;expression&gt;
 
 <span class="tok-keyword">func</span> <span class="tok-function">myFirstFunction</span> (message <span class="tok-type">string</span>) <span class="tok-type">string</span> =&gt; <span class="tok-string">'Your first message is ${message}'</span>
 
-<span class="tok-keyword">output</span> myFirstFunctionOutput <span class="tok-type">string</span> = <span class="tok-function">myFirstFunction</span>(<span class="tok-string">'Hello, World!'</span>)</code></pre>
+<span class="tok-keyword">output</span> myFirstFunctionOutput <span class="tok-type">string</span> = <span class="tok-function">myFirstFunction</span>(<span class="tok-string">'Hello, World!'</span>)</code></pre></figure>
 <p>The output:</p>
 <div class="table"><table><thead><tr><th style="text-align:left">Function name</th><th style="text-align:left">Argument type</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left">myFirstFunction</td><td style="text-align:left">string</td><td style="text-align:left">Your first message is Hello, World!</td></tr></tbody></table></div>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true" tabindex="-1">#</a>Examples</h2>
 <p>Here&#39;s a practical example of a user-defined function that generates network configurations based on the deployment environment:</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// network-config.bicep</span>
-
-<span class="tok-function">@description</span>(<span class="tok-string">'Generates network configuration based on environment.'</span>)
+<figure class="code"><figcaption class="code-title">network-config.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-function">@description</span>(<span class="tok-string">'Generates network configuration based on environment.'</span>)
 <span class="tok-keyword">func</span> <span class="tok-function">getNetworkConfig</span>(env <span class="tok-type">string</span>) <span class="tok-type">object</span> {
   <span class="tok-keyword">var</span> baseConfig = {
     <span class="tok-property">addressPrefix</span>: <span class="tok-string">'10.0.0.0/16'</span>
@@ -92,12 +89,10 @@
       }
     ]
   }) : baseConfig
-}</code></pre>
+}</code></pre></figure>
 <p>This function takes an environment parameter and returns a different network configuration based on whether it&#39;s a production environment or not.</p>
 <p>Here&#39;s how you would use this function in your main Bicep file:</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
-
-<span class="tok-keyword">param</span> environment <span class="tok-type">string</span> = <span class="tok-string">'Production'</span>
+<figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">param</span> environment <span class="tok-type">string</span> = <span class="tok-string">'Production'</span>
 <span class="tok-keyword">var</span> vnetConfig = <span class="tok-function">getNetworkConfig</span>(environment)
 
 <span class="tok-keyword">resource</span> virtualNetwork <span class="tok-string">'Microsoft.Network/virtualNetworks@2021-03-01'</span> = {
@@ -114,20 +109,13 @@
       <span class="tok-property">id</span>: vnetConfig.<span class="tok-property">ddosProtection</span> ? ddosProtectionPlan.<span class="tok-property">id</span> : <span class="tok-number">null</span>
     }
   }
-}</code></pre>
-<p>The function&#39;s output varies depending on the environment:</p>
-<pre data-lang="json"><code class="language-json"><span class="tok-comment">// Production Environment Output</span>
-{
+}</code></pre></figure>
+<p>In production, the function returns:</p>
+<pre data-lang="json"><code class="language-json">{
   <span class="tok-property">"addressPrefix"</span>: <span class="tok-string">"10.0.0.0/16"</span>,
   <span class="tok-property">"subnets"</span>: [
-    {
-      <span class="tok-property">"name"</span>: <span class="tok-string">"default"</span>,
-      <span class="tok-property">"addressPrefix"</span>: <span class="tok-string">"10.0.0.0/24"</span>
-    },
-    {
-      <span class="tok-property">"name"</span>: <span class="tok-string">"AzureBastionSubnet"</span>,
-      <span class="tok-property">"addressPrefix"</span>: <span class="tok-string">"10.0.1.0/27"</span>
-    }
+    { <span class="tok-property">"name"</span>: <span class="tok-string">"default"</span>, <span class="tok-property">"addressPrefix"</span>: <span class="tok-string">"10.0.0.0/24"</span> },
+    { <span class="tok-property">"name"</span>: <span class="tok-string">"AzureBastionSubnet"</span>, <span class="tok-property">"addressPrefix"</span>: <span class="tok-string">"10.0.1.0/27"</span> }
   ],
   <span class="tok-property">"ddosProtection"</span>: <span class="tok-number">true</span>,
   <span class="tok-property">"firewallRules"</span>: [
@@ -137,28 +125,12 @@
       <span class="tok-property">"endIpAddress"</span>: <span class="tok-string">"203.0.113.255"</span>
     }
   ]
-}
-
-<span class="tok-comment">// Non-Production Environment Output</span>
-{
-  <span class="tok-property">"addressPrefix"</span>: <span class="tok-string">"10.0.0.0/16"</span>,
-  <span class="tok-property">"subnets"</span>: [
-    {
-      <span class="tok-property">"name"</span>: <span class="tok-string">"default"</span>,
-      <span class="tok-property">"addressPrefix"</span>: <span class="tok-string">"10.0.0.0/24"</span>
-    },
-    {
-      <span class="tok-property">"name"</span>: <span class="tok-string">"AzureBastionSubnet"</span>,
-      <span class="tok-property">"addressPrefix"</span>: <span class="tok-string">"10.0.1.0/27"</span>
-    }
-  ]
 }</code></pre>
+<p>Outside production it returns the same object without <code>ddosProtection</code> and <code>firewallRules</code>.</p>
 <p>This example demonstrates how user-defined functions can help manage environment-specific configurations efficiently, reducing code duplication and potential errors.</p>
 <h2 id="what-i-did-before-functions"><a class="anchor" href="#what-i-did-before-functions" aria-hidden="true" tabindex="-1">#</a>What I did before functions</h2>
 <p>Before the introduction of user-defined functions in Bicep, I relied on what I called <a href="../../posts/create-helper-modules-with-azure-bicep/" class="internal">helper modules</a>. This approach involved creating a separate Bicep file as a module, outputting the result, and using it throughout my codebase. Here&#39;s a quick example:</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// helper.bicep</span>
-
-<span class="tok-keyword">var</span> whiteListedIps = [
+<figure class="code"><figcaption class="code-title">helper.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">var</span> whiteListedIps = [
   {
     <span class="tok-property">Name</span>: <span class="tok-string">'Rule1'</span>
     <span class="tok-property">CIDR</span>: <span class="tok-string">'192.0.2.0/24'</span>
@@ -171,11 +143,9 @@
   <span class="tok-property">ipAddressOrRange</span>: address.<span class="tok-property">CIDR</span>
 }]
 
-<span class="tok-keyword">output</span> cosmosFormat <span class="tok-type">array</span> = cosmosFormat</code></pre>
+<span class="tok-keyword">output</span> cosmosFormat <span class="tok-type">array</span> = cosmosFormat</code></pre></figure>
 <p>The usage in the main file would look like this:</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
-
-<span class="tok-keyword">module</span> ipRangeHelper <span class="tok-string">'helper.bicep'</span> = {
+<figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">module</span> ipRangeHelper <span class="tok-string">'helper.bicep'</span> = {
   <span class="tok-property">name</span>: <span class="tok-string">'ip-ranges'</span>
 }
 
@@ -185,7 +155,7 @@
     <span class="tok-property">cosmosAccountName</span>: cosmosAccountName
     <span class="tok-property">ipRules</span>: ipRangeHelper.<span class="tok-property">outputs</span>.<span class="tok-property">cosmosFormat</span>
   }
-}</code></pre>
+}</code></pre></figure>
 <p>This approach served me well for years, and it still has its merits. Some benefits of using helper modules include:</p>
 <ul><li>The ability to encapsulate complex logic and include resource definitions if needed.</li><li>The flexibility to return multiple outputs of various types.</li></ul>
 <p>User-defined functions have several advantages over helper modules:</p>
@@ -193,9 +163,7 @@
 <p>While both approaches have their place, the introduction of user-defined functions has significantly streamlined many of our common tasks in Bicep.</p>
 <h2 id="how-i-use-functions-today"><a class="anchor" href="#how-i-use-functions-today" aria-hidden="true" tabindex="-1">#</a>How I use functions today</h2>
 <p>I&#39;ve moved all our helper logic from helper modules to user-defined functions. This change has been particularly beneficial for handling structured IP range inputs, which are required by many of our resources but often in different formats.</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// ip-range-helper.bicep</span>
-
-<span class="tok-keyword">var</span> whiteListedIps = [
+<figure class="code"><figcaption class="code-title">ip-range-helper.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">var</span> whiteListedIps = [
   {
     <span class="tok-property">Name</span>: <span class="tok-string">'Rule1'</span>
     <span class="tok-property">CIDR</span>: <span class="tok-string">'192.0.2.0/24'</span>
@@ -213,11 +181,9 @@
 <span class="tok-keyword">func</span> <span class="tok-function">storageIpFormat</span>() <span class="tok-type">array</span> =&gt; [<span class="tok-keyword">for</span> address <span class="tok-keyword">in</span> <span class="tok-property">whiteListedIps</span>: {
   <span class="tok-property">value</span>: address.<span class="tok-property">CIDR</span>
   <span class="tok-property">action</span>: <span class="tok-string">'Allow'</span>
-}]</code></pre>
+}]</code></pre></figure>
 <p>Here&#39;s an example of how we use these functions:</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
-
-<span class="tok-keyword">import</span> { cosmosIpFormat, storageIpFormat } from <span class="tok-string">'ip-range-helper.bicep'</span>
+<figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">import</span> { cosmosIpFormat, storageIpFormat } from <span class="tok-string">'ip-range-helper.bicep'</span>
 
 <span class="tok-keyword">module</span> storageAccountModule <span class="tok-string">'../storage-account.bicep'</span> = {
   <span class="tok-property">name</span>: <span class="tok-string">'storageDeploy'</span>
@@ -236,10 +202,9 @@
     <span class="tok-property">cosmosAccountName</span>: cosmosAccountName
     <span class="tok-property">ipRules</span>: <span class="tok-function">cosmosIpFormat</span>()
   }
-}</code></pre>
+}</code></pre></figure>
 <p>The outputs from these functions are:</p>
-<pre data-lang="json"><code class="language-json"><span class="tok-comment">// Storage Account output</span>
-[
+<figure class="code"><figcaption class="code-title">Storage account output</figcaption><pre data-lang="json"><code class="language-json">[
   {
     <span class="tok-property">"value"</span>: <span class="tok-string">"192.0.2.0/24"</span>,
     <span class="tok-property">"action"</span>: <span class="tok-string">"Allow"</span>
@@ -251,7 +216,7 @@
   {
     <span class="tok-property">"ipAddressOrRange"</span>: <span class="tok-string">"192.0.2.0/24"</span>
   }
-]</code></pre>
+]</code></pre></figure>
 <p>The IP addresses are the same, but each resource wants them in a different shape with different parameter names. That makes it a good job for a function: one place to get the format right.</p>
 <h2 id="conclusion"><a class="anchor" href="#conclusion" aria-hidden="true" tabindex="-1">#</a>Conclusion</h2>
 <p>User-defined functions in Bicep provide a powerful way to reduce code duplication and enforce consistent logic within your infrastructure-as-code. They offer the flexibility to create both simple and complex functions, allowing you to encapsulate logic as needed.</p>

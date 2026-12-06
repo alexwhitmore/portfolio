@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.33386c73.png">
 <meta name="hatch-root" content="../../">
 <script src="../../mode.76eea63a88.js"></script>
-<link rel="stylesheet" href="../../site.bcad34ad46.css">
+<link rel="stylesheet" href="../../site.20f26912ff.css">
 <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href]:not([href*=':'], [href^='//'], [href^='#'], [href*='__'], [href$='.md' i], [href$='.xml' i], [href$='.json' i], [href$='.txt' i], [href$='.pdf' i], [href$='.zip' i], [href$='.csv' i], [href$='.png' i], [href$='.jpg' i], [href$='.jpeg' i], [href$='.gif' i], [href$='.webp' i], [href$='.avif' i], [href$='.svg' i], [href$='.mp4' i], [href$='.webm' i], [href$='.mov' i], [href$='.mp3' i], [href$='.wav' i], [href$='.ogg' i], [href$='.m4a' i], [rel~=nofollow], [download], [target])"},"eagerness":"moderate"}]}</script>
 <link rel="alternate" type="application/rss+xml" title="Alex Whitmore" href="../../feed.xml">
 </head>
@@ -47,9 +47,7 @@
 <nav class="post-toc is-side" aria-label="On this page" data-toc><div class="toc-in"><p class="toc-title">On this page</p><ul><li class="l2"><a href="#what-is-azure-bicep"><span class="toc-text">What is Azure Bicep?</span></a></li><li class="l2"><a href="#what-are-bicep-modules"><span class="toc-text">What are Bicep modules?</span></a></li><li class="l2"><a href="#why-should-i-use-modules"><span class="toc-text">Why should I use modules?</span></a></li><li class="l2"><a href="#problem"><span class="toc-text">Problem</span></a></li><li class="l2"><a href="#solution"><span class="toc-text">Solution</span></a></li><li class="l2"><a href="#summary"><span class="toc-text">Summary</span></a></li></ul></div></nav><div class="prose">
 <h2 id="what-is-azure-bicep"><a class="anchor" href="#what-is-azure-bicep" aria-hidden="true" tabindex="-1">#</a>What is Azure Bicep?</h2>
 <p><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep" rel="noopener" class="external">Bicep</a> is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// storage-account.bicep</span>
-
-<span class="tok-function">@description</span>(<span class="tok-string">'Optional. The location of the resource to be deployed in to.'</span>)
+<figure class="code"><figcaption class="code-title">storage-account.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-function">@description</span>(<span class="tok-string">'Optional. The location of the resource to be deployed in to.'</span>)
 <span class="tok-keyword">param</span> location <span class="tok-type">string</span> = <span class="tok-function">resourceGroup</span>().<span class="tok-property">location</span>
 
 <span class="tok-function">@description</span>(<span class="tok-string">'Required. The name of the Storage Account resource.'</span>)
@@ -65,20 +63,18 @@
   <span class="tok-property">properties</span>: {
     <span class="tok-property">accessTier</span>: <span class="tok-string">'Hot'</span>
   }
-}</code></pre>
+}</code></pre></figure>
 <p>A Bicep resource that deploys a standard Azure Storage account.</p>
 <h2 id="what-are-bicep-modules"><a class="anchor" href="#what-are-bicep-modules" aria-hidden="true" tabindex="-1">#</a>What are Bicep modules?</h2>
 <p>Modules are Bicep files deployed from another Bicep file. They make your code easier to read by wrapping up the details of a deployment, and they let you reuse code across deployments. The <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules" rel="noopener" class="external">documentation</a> covers them in depth.</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
-
-<span class="tok-keyword">var</span> storageAccountName = <span class="tok-string">'toylaunch${uniqueString(resourceGroup().id)}'</span>
+<figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">var</span> storageAccountName = <span class="tok-string">'toylaunch${uniqueString(resourceGroup().id)}'</span>
 
 <span class="tok-keyword">module</span> storageAccountModule <span class="tok-string">'../storage-account.bicep'</span> = {
   <span class="tok-property">name</span>: <span class="tok-string">'storageDeploy'</span>
   <span class="tok-property">params</span>: {
     <span class="tok-property">storageAccountName</span>: storageAccountName
   }
-}</code></pre>
+}</code></pre></figure>
 <p>The basic syntax for a Storage Account module. The snippet uses the resource from <code>storage-account.bicep</code> directly.</p>
 <h2 id="why-should-i-use-modules"><a class="anchor" href="#why-should-i-use-modules" aria-hidden="true" tabindex="-1">#</a>Why should I use modules?</h2>
 <p>Modules make your files easier to read, easier to reuse and flatter. They also let you create <em>helper modules</em>.</p>
@@ -104,9 +100,7 @@
 }</code></pre>
 <p>The <code>IPRule</code> arrays are made up of objects with two values inside: <strong>action</strong> and <strong>value</strong>. Action is the action of the IP rule which has a type of <code>&#39;Allow&#39; | &#39;Deny&#39;</code>, and value specifies the IP or IP range in <a href="https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing" rel="noopener" class="external">CIDR</a> format.</p>
 <p>That configuration is valid for storage accounts, but it doesn&#39;t work for Cosmos DB:</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
-
-<span class="tok-keyword">module</span> cosmos <span class="tok-string">'../cosmos.bicep'</span> = {
+<figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">module</span> cosmos <span class="tok-string">'../cosmos.bicep'</span> = {
   <span class="tok-property">name</span>: <span class="tok-string">'cosmosDeploy'</span>
   <span class="tok-property">params</span>: {
     <span class="tok-property">cosmosAccountName</span>: cosmosAccountName
@@ -117,13 +111,11 @@
       }
     ]
   }
-}</code></pre>
+}</code></pre></figure>
 <p>Here, <code>ipAddressOrRange</code> is the only valid field in <code>IPRule</code>.</p>
 <h2 id="solution"><a class="anchor" href="#solution" aria-hidden="true" tabindex="-1">#</a>Solution</h2>
 <p>To avoid misconfigurations or a large variable containing all IP addresses at the top of all your Bicep files, you can make use of a helper module.</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// ip-range-helper.bicep</span>
-
-<span class="tok-keyword">var</span> whiteListedIps = [
+<figure class="code"><figcaption class="code-title">ip-range-helper.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">var</span> whiteListedIps = [
   {
     <span class="tok-property">Name</span>: <span class="tok-string">'Rule1'</span>
     <span class="tok-property">CIDR</span>: <span class="tok-string">'192.0.2.0/24'</span>
@@ -142,11 +134,9 @@
 }]
 
 <span class="tok-keyword">output</span> cosmosFormat <span class="tok-type">array</span> = cosmosFormat
-<span class="tok-keyword">output</span> storageFormat <span class="tok-type">array</span> = storageFormat</code></pre>
+<span class="tok-keyword">output</span> storageFormat <span class="tok-type">array</span> = storageFormat</code></pre></figure>
 <p>Now to consume this module:</p>
-<pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// main.bicep</span>
-
-<span class="tok-keyword">module</span> ipRangeHelper <span class="tok-string">'../ip-range-helper.bicep'</span> = {
+<figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">module</span> ipRangeHelper <span class="tok-string">'../ip-range-helper.bicep'</span> = {
   <span class="tok-property">name</span>: <span class="tok-string">'ip-ranges'</span>
 }
 
@@ -167,7 +157,7 @@
     <span class="tok-property">cosmosAccountName</span>: cosmosAccountName
     <span class="tok-property">ipRules</span>: ipRangeHelper.<span class="tok-property">outputs</span>.<span class="tok-property">cosmosFormat</span>
   }
-}</code></pre>
+}</code></pre></figure>
 <h2 id="summary"><a class="anchor" href="#summary" aria-hidden="true" tabindex="-1">#</a>Summary</h2>
 <p>Bicep modules make code easier to read and reuse, and they are also a good tool for repetitive tasks and for keeping your infrastructure consistent. A helper module lets you define a format once and use it everywhere.</p>
 </div>

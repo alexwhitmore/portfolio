@@ -25,5 +25,5 @@ items:
 ```
 
 ```posts
-title: Writing
+title: Posts
 ```

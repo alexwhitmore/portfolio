@@ -7,9 +7,7 @@ description: "Use helper modules to assist with repetitive tasks like handling I
 
 [Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep) is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.
 
-```bicep
-// storage-account.bicep
-
+```bicep storage-account.bicep
 @description('Optional. The location of the resource to be deployed in to.')
 param location string = resourceGroup().location
 
@@ -35,9 +33,7 @@ A Bicep resource that deploys a standard Azure Storage account.
 
 Modules are Bicep files deployed from another Bicep file. They make your code easier to read by wrapping up the details of a deployment, and they let you reuse code across deployments. The [documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules) covers them in depth.
 
-```bicep
-// main.bicep
-
+```bicep main.bicep
 var storageAccountName = 'toylaunch${uniqueString(resourceGroup().id)}'
 
 module storageAccountModule '../storage-account.bicep' = {
@@ -85,9 +81,7 @@ The `IPRule` arrays are made up of objects with two values inside: **action** an
 
 That configuration is valid for storage accounts, but it doesn't work for Cosmos DB:
 
-```bicep
-// main.bicep
-
+```bicep main.bicep
 module cosmos '../cosmos.bicep' = {
   name: 'cosmosDeploy'
   params: {
@@ -108,9 +102,7 @@ Here, `ipAddressOrRange` is the only valid field in `IPRule`.
 
 To avoid misconfigurations or a large variable containing all IP addresses at the top of all your Bicep files, you can make use of a helper module.
 
-```bicep
-// ip-range-helper.bicep
-
+```bicep ip-range-helper.bicep
 var whiteListedIps = [
   {
     Name: 'Rule1'
@@ -135,9 +127,7 @@ output storageFormat array = storageFormat
 
 Now to consume this module:
 
-```bicep
-// main.bicep
-
+```bicep main.bicep
 module ipRangeHelper '../ip-range-helper.bicep' = {
   name: 'ip-ranges'
 }

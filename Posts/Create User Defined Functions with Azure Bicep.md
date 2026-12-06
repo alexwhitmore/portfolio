@@ -22,10 +22,9 @@ Unlike the [standard Bicep functions](https://learn.microsoft.com/en-us/azure/az
 
 ## Your first function
 
-```bicep
-// main.bicep
+```bicep main.bicep
 // user-defined functions structure
-func <user-defined-function-name> (<argument-name> <data-type>, <argument-name> <data-type>, ...) <function-data-type> => <expression>
+func <name> (<argument> <type>, ...) <return-type> => <expression>
 
 func myFirstFunction (message string) string => 'Your first message is ${message}'
 
@@ -42,9 +41,7 @@ The output:
 
 Here's a practical example of a user-defined function that generates network configurations based on the deployment environment:
 
-```bicep
-// network-config.bicep
-
+```bicep network-config.bicep
 @description('Generates network configuration based on environment.')
 func getNetworkConfig(env string) object {
   var baseConfig = {
@@ -78,9 +75,7 @@ This function takes an environment parameter and returns a different network con
 
 Here's how you would use this function in your main Bicep file:
 
-```bicep
-// main.bicep
-
+```bicep main.bicep
 param environment string = 'Production'
 var vnetConfig = getNetworkConfig(environment)
 
@@ -101,21 +96,14 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-03-01' = {
 }
 ```
 
-The function's output varies depending on the environment:
+In production, the function returns:
 
 ```json
-// Production Environment Output
 {
   "addressPrefix": "10.0.0.0/16",
   "subnets": [
-    {
-      "name": "default",
-      "addressPrefix": "10.0.0.0/24"
-    },
-    {
-      "name": "AzureBastionSubnet",
-      "addressPrefix": "10.0.1.0/27"
-    }
+    { "name": "default", "addressPrefix": "10.0.0.0/24" },
+    { "name": "AzureBastionSubnet", "addressPrefix": "10.0.1.0/27" }
   ],
   "ddosProtection": true,
   "firewallRules": [
@@ -126,22 +114,9 @@ The function's output varies depending on the environment:
     }
   ]
 }
-
-// Non-Production Environment Output
-{
-  "addressPrefix": "10.0.0.0/16",
-  "subnets": [
-    {
-      "name": "default",
-      "addressPrefix": "10.0.0.0/24"
-    },
-    {
-      "name": "AzureBastionSubnet",
-      "addressPrefix": "10.0.1.0/27"
-    }
-  ]
-}
 ```
+
+Outside production it returns the same object without `ddosProtection` and `firewallRules`.
 
 This example demonstrates how user-defined functions can help manage environment-specific configurations efficiently, reducing code duplication and potential errors.
 
@@ -149,9 +124,7 @@ This example demonstrates how user-defined functions can help manage environment
 
 Before the introduction of user-defined functions in Bicep, I relied on what I called [[Create Helper Modules with Azure Bicep|helper modules]]. This approach involved creating a separate Bicep file as a module, outputting the result, and using it throughout my codebase. Here's a quick example:
 
-```bicep
-// helper.bicep
-
+```bicep helper.bicep
 var whiteListedIps = [
   {
     Name: 'Rule1'
@@ -170,9 +143,7 @@ output cosmosFormat array = cosmosFormat
 
 The usage in the main file would look like this:
 
-```bicep
-// main.bicep
-
+```bicep main.bicep
 module ipRangeHelper 'helper.bicep' = {
   name: 'ip-ranges'
 }
@@ -203,9 +174,7 @@ While both approaches have their place, the introduction of user-defined functio
 
 I've moved all our helper logic from helper modules to user-defined functions. This change has been particularly beneficial for handling structured IP range inputs, which are required by many of our resources but often in different formats.
 
-```bicep
-// ip-range-helper.bicep
-
+```bicep ip-range-helper.bicep
 var whiteListedIps = [
   {
     Name: 'Rule1'
@@ -229,9 +198,7 @@ func storageIpFormat() array => [for address in whiteListedIps: {
 
 Here's an example of how we use these functions:
 
-```bicep
-// main.bicep
-
+```bicep main.bicep
 import { cosmosIpFormat, storageIpFormat } from 'ip-range-helper.bicep'
 
 module storageAccountModule '../storage-account.bicep' = {
@@ -256,8 +223,7 @@ module cosmos '../cosmos.bicep' = {
 
 The outputs from these functions are:
 
-```json
-// Storage Account output
+```json title="Storage account output"
 [
   {
     "value": "192.0.2.0/24",
