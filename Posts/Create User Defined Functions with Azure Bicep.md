@@ -98,7 +98,7 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-03-01' = {
 
 In production, the function returns:
 
-```json
+```json title="Production output"
 {
   "addressPrefix": "10.0.0.0/16",
   "subnets": [

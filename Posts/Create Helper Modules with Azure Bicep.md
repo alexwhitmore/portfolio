@@ -58,7 +58,7 @@ This helps when you need the same values throughout your code base, such as IP a
 
 Take IP addresses as an example. Each resource expects them in its own format, which makes infrastructure harder to manage. An incorrect format can result in deployment errors or connectivity issues, causing potential downtime. For example:
 
-```bicep
+```bicep main.bicep
 module storageAccountModule '../storage-account.bicep' = {
   name: 'storageDeploy'
   params: {

@@ -125,6 +125,8 @@ main{min-width:0;padding:48px 0 72px;outline:none;overflow-wrap:break-word}
 :is(h2,h3,h4):hover .anchor{opacity:1}
 /* Phones have no margin to hang it in, and a tap would leave it showing half off the screen */
 @media (hover:none),(max-width:760px){.anchor{display:none}}
+.is-home .anchor{display:none}
+.top nav a[aria-current]{color:var(--h-text)}
 .prose p,.prose ul,.prose ol{margin:0 0 1em}
 .prose li{margin:.25em 0}
 /* A step's line stops as far above the next number as it starts below its own, so list spacing stays out of steps */
@@ -263,6 +265,9 @@ math[display=block]{font-size:1.15em}
 /* Search */
 dialog.search{width:min(560px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 64px));padding:6px 6px 0;border:0;border-radius:var(--h-radius-xl);background:var(--h-surface-elevated);color:var(--h-text);box-shadow:var(--h-shadow-lg),0 0 0 1px var(--h-border);overflow:hidden}
 dialog.search[open]{display:flex;flex-direction:column}
+dialog.search{margin:min(14vh,112px) auto auto}
+html:has(dialog.search[open]){overflow:hidden}
+.search-close{display:none;flex:none;height:32px;margin-right:-6px;padding:0 6px;border:0;background:none;color:var(--h-text-muted);font:inherit;font-size:var(--h-text-base);cursor:pointer}
 dialog.search::backdrop{background:var(--h-overlay)}
 .search-box{display:flex;flex-direction:column;min-height:0;flex:1}
 .search-input{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border-radius:var(--h-radius-lg);background:var(--h-bg-subtle);box-shadow:inset 0 0 0 1px var(--h-border);color:var(--h-text-muted)}
@@ -281,14 +286,14 @@ dialog.search li small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-l
 .search-foot{display:flex;gap:16px;align-items:center;height:40px;margin:0 -6px;padding:0 16px;border-top:1px solid var(--h-border);background:var(--h-bg-subtle);color:var(--h-text-muted);font-size:var(--h-text-sm);font-weight:var(--h-weight-medium)}
 .search-foot span{display:inline-flex;align-items:center;gap:4px}
 .search-foot kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:var(--h-radius-xs);background:var(--h-bg);box-shadow:inset 0 0 0 1px var(--h-border);font:inherit;font-size:11px}
-@media (max-width:640px){.search-foot{display:none}dialog.search{padding-bottom:6px;margin-top:12px;max-height:calc(100dvh - 24px)}}
+@media (max-width:640px){.search-foot{display:none}.search-close{display:block}dialog.search{padding-bottom:6px;margin-top:12px;max-height:calc(100dvh - 24px)}}
 
 @media (max-width:1100px){.has-sidebar .frame{grid-template-columns:200px minmax(0,1fr)}.toc{display:none}}
-@media (max-width:760px){.has-sidebar .frame{grid-template-columns:minmax(0,1fr)}.sidebar{display:none}.sidebar-menu{display:block;padding-top:16px}.top{padding:0 16px;gap:12px}.frame{padding:0 16px}main{padding-top:28px}.search-open kbd{display:none}.foot{padding-left:16px;padding-right:16px}}
+@media (max-width:760px){.has-sidebar .frame{grid-template-columns:minmax(0,1fr)}.sidebar{display:none}.sidebar-menu{display:block;padding-top:16px}.top{padding:0 16px;gap:12px}.frame{padding:0 16px}main{padding-top:28px}.search-open kbd{display:none}.search-open{padding:0 10px}.foot{padding-left:16px;padding-right:16px}}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* Touch screens: 44px to press, and 16px text in fields so iOS doesn't zoom the page */
-@media (max-width:520px){.top{position:static;flex-wrap:wrap;height:auto;min-height:52px;row-gap:0}.brand{flex:1 1 50%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top nav{order:3;flex:1 0 100%;margin:0 0 0 -10px;overflow-x:auto;scrollbar-width:none}.top nav a{flex:none}}
+@media (max-width:520px){.top{position:static;flex-wrap:wrap;height:auto;min-height:52px;row-gap:0}.top{flex-wrap:nowrap;gap:8px}.brand{flex:none;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top nav{flex:1 1 auto;min-width:0;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none;padding:0 8px}}
 @media (pointer:coarse){:root{--h-control:44px;--h-field:44px}:is(.apply,.site-form) input[type=file]{min-height:44px}:is(.apply,.site-form) :is(.check,.consent){min-height:44px;align-items:center}input:not([type=checkbox],[type=radio],[type=file]),textarea,select{font-size:16px!important}.brand{display:inline-flex;align-items:center;min-height:44px}.search-open{min-width:44px}:is(.tag,.toc a,.post-toc li a){position:relative}:is(.tag,.toc a,.post-toc li a)::after{content:'';position:absolute;inset:min(0px,(100% - 44px)/2)}.hb-copy::after{content:'';position:absolute;inset:-4px -4px -16px -16px}dialog.search li a{min-height:44px}}
 .top>.mode-toggle:last-child{margin-right:calc((14px - var(--h-control)) / 2)}.mode-toggle{display:inline-grid;place-items:center;flex:none;width:var(--h-control);height:var(--h-control);padding:0;border:0;border-radius:var(--h-radius-sm);background:none;color:var(--h-text-muted);cursor:pointer}
 .mode-toggle .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
@@ -601,7 +606,7 @@ dialog.img-zoom img{display:block;width:auto;height:auto;max-width:100%;max-heig
 @media (min-width:0px){:is(.kind-blog,.kind-portfolio) .top{padding-inline:max(24px,calc((100% - 640px) / 2)) max(24px,calc((100% - 640px) / 2))}:is(.kind-blog,.kind-portfolio) .top nav:last-child{margin-right:-10px}:is(.kind-blog,.kind-portfolio) :is(.foot,.foot-slot){width:100%;max-width:none;padding-inline:max(24px,calc((100% - 640px) / 2)) max(24px,calc((100% - 640px) / 2))}}
 :is(.kind-blog,.kind-portfolio) .prose{font-family:"Inter Variable",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.65}
 :is(.kind-blog,.kind-portfolio) :is(.prose :is(h2,h3,h4),.note-head h1,.hero h1){font-family:"Inter Variable",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-weight:600}
-:is(.kind-blog,.kind-portfolio) .note-head h1{font-size:clamp(23.86px,5vw,31.81px);line-height:1.15;letter-spacing:-.02em;margin:0 0 calc(10px * var(--s-space))}
+:is(.kind-blog,.kind-portfolio) .note-head h1{font-size:clamp(23.86px,5vw,31.81px);line-height:1.15;letter-spacing:-.02em;margin:0 0 calc(10px * var(--s-space))}:is(.kind-blog,.kind-portfolio) .note-head h1:only-child{margin-bottom:calc(24px * var(--s-space))}
 :is(.kind-blog,.kind-portfolio) .hero h1{font-size:clamp(23.86px,5vw,34.99px);line-height:1.15;letter-spacing:-.025em}
 :is(.kind-blog,.kind-portfolio) .prose h2{font-size:22.56px;line-height:1.3;letter-spacing:-.012em;margin:calc(1.6em * var(--s-space)) 0 calc(.6em * var(--s-space))}
 :is(.kind-blog,.kind-portfolio) .prose h3{font-size:19px;line-height:1.65;margin:calc(1.4em * var(--s-space)) 0 calc(.4em * var(--s-space))}
@@ -629,7 +634,7 @@ dialog.img-zoom img{display:block;width:auto;height:auto;max-width:100%;max-heig
 :is(.kind-blog,.kind-portfolio) .prose ul.hb-cards.list{padding:0;margin:0 -16px}:is(.kind-blog,.kind-portfolio) .prose ul.posts{padding:0;margin-bottom:0;margin-inline:-12px}:is(.kind-blog,.kind-portfolio) .prose ul.posts li{margin:0}
 @media (hover:hover) and (pointer:fine){:is(.kind-blog,.kind-portfolio) :is(.posts a,.hb-cards.list a.hb-card,.posts-table tr):hover{background:none}:is(.kind-blog,.kind-portfolio) .posts-table tr:hover a{text-decoration:none}}
 @media (hover:hover) and (pointer:fine){:is(.kind-blog,.kind-portfolio) :is(.posts a,.hb-cards.list a.hb-card,.posts-table tr):hover :is(.post-title,.hb-card-title,a),:is(.kind-blog,.kind-portfolio) .posts-table a:hover{text-decoration:underline;text-decoration-color:var(--h-border-strong);text-underline-offset:3px}}
-:is(.kind-blog,.kind-portfolio) .prose a,:is(.kind-blog,.kind-portfolio) .hero a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+:is(.kind-blog,.kind-portfolio) .prose a,:is(.kind-blog,.kind-portfolio) .hero a{text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
 :is(.kind-blog,.kind-portfolio) .note-head h1,:is(.kind-blog,.kind-portfolio) .hero h1{font-size:30px;font-weight:650;letter-spacing:-0.02em}
 :is(.kind-blog,.kind-portfolio).is-home .hero p,:is(.kind-blog,.kind-portfolio).is-home .prose :is(p,:is(.kind-blog,.kind-portfolio).is-home blockquote){font-size:16px;color:var(--h-text)}
 :is(.kind-blog,.kind-portfolio) .brand{font-size:15px;font-weight:600}
@@ -637,7 +642,7 @@ dialog.img-zoom img{display:block;width:auto;height:auto;max-width:100%;max-heig
 :is(.kind-blog,.kind-portfolio) .section-title{font-size:15px;font-weight:600;color:var(--h-text)}
 :is(.kind-blog,.kind-portfolio) .meta,:is(.kind-blog,.kind-portfolio) .posts time,:is(.kind-blog,.kind-portfolio) .posts .year,:is(.kind-blog,.kind-portfolio) .posts-table td:not(:first-child){font-size:14px;color:var(--h-text-muted)}
 :is(.kind-blog,.kind-portfolio) .post-title,:is(.kind-blog,.kind-portfolio) .hb-cards.list .hb-card-title{font-weight:500}
-:is(.kind-blog,.kind-portfolio) .prose code,:is(.kind-blog,.kind-portfolio) .prose pre{font-size:13.5px}
+:is(.kind-blog,.kind-portfolio) .prose code,:is(.kind-blog,.kind-portfolio) .prose pre{font-size:13.5px;color:var(--h-text)}
 @media (max-width:760px){:root{--s-space:0.8}:is(.kind-blog,.kind-portfolio) .prose ul.hb-cards.list,:is(.kind-blog,.kind-portfolio) :is(ul.posts,.prose ul.posts){margin-inline:-12px}:is(.kind-blog,.kind-portfolio) :is(ul.posts,ul.hb-cards.list) a{padding-inline:12px}:is(.kind-blog,.kind-portfolio) .frame,:is(.kind-blog,.kind-portfolio) .top,:is(.kind-blog,.kind-portfolio) :is(.foot,.foot-slot){padding-inline:16px}:is(.kind-blog,.kind-portfolio) main{padding-top:calc(28px * var(--s-space))}:is(.kind-blog,.kind-portfolio) .top{padding-top:calc(16px * var(--s-space))}}
 .post-toc{font-size:var(--h-text-ui);line-height:1.45}.post-toc:not(.is-part) ul{list-style:none;margin:0;padding:0}.post-toc .toc-title{margin:0 0 8px;color:var(--h-text-faint);font-size:var(--h-text-sm);font-weight:var(--h-weight-medium)}
 .post-toc:not(.is-part) li a{display:block;padding:3px 0 3px 12px;border-left:1px solid var(--h-border);color:var(--h-text-muted);text-decoration:none;overflow-wrap:break-word}.post-toc:not(.is-part) li.l3 a{padding-left:24px}.post-toc:not(.is-part) a[aria-current]{color:var(--h-text);border-left-color:var(--h-text)}

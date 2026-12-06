@@ -27,7 +27,7 @@
     "labels": "heading",
     "readingTime": "show",
     "toc": "side",
-    "links": "subtle",
+    "links": "underline",
     "code": "fill",
     "radius": 10,
     "hover": "underline",
@@ -55,7 +55,8 @@
         "color": "text"
       },
       "code": {
-        "size": 13.5
+        "size": 13.5,
+        "color": "text"
       },
       "homeBody": {
         "size": 16,
@@ -77,7 +78,8 @@
         "accent": "#8fd0aa"
       }
     },
-    "space": 0.8
+    "space": 0.8,
+    "search": "hide"
   },
   "footer": {
     "credit": true,
