@@ -5,7 +5,7 @@
 ## Pages
 
 - [About](https://whitmore.io/about/): My background in DevOps and cloud infrastructure, and what I do outside work.
-- [Alex Whitmore](https://whitmore.io/): I'm a Senior Engineer at a Fortune 500 company, working on DevOps and cloud infrastructure. I build infrastructure, manage systems and help with release management. Outside…
+- [Alex Whitmore](https://whitmore.io/): Senior Engineer working on DevOps and cloud infrastructure. Outside work I'm usually climbing, hiking or biking.
 - [Create Helper Modules with Azure Bicep](https://whitmore.io/posts/create-helper-modules-with-azure-bicep/): Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions.
 - [Create User Defined Functions with Azure Bicep](https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/): Write your own Bicep functions to keep repeated logic consistent, and how they replaced my helper modules.
 - [Hatch](https://whitmore.io/projects/hatch/): The notes app your agents share. Open source.

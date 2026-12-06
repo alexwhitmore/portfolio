@@ -150,7 +150,7 @@ main{min-width:0;padding:48px 0 72px;outline:none;overflow-wrap:break-word}
 .prose .footnotes{margin-top:2.5em;padding-top:1em;border-top:1px solid var(--h-border);font-size:var(--h-text-sm);color:var(--h-text-muted)}
 .prose .footnotes li:target{color:var(--h-text)}
 .prose code{font:.88em ui-monospace,"SF Mono",Menlo,monospace;background:var(--h-code-bg);color:var(--h-code-text);padding:.1em .35em;border-radius:var(--h-radius-xs)}
-.prose pre{margin:var(--prose-gap) 0;font:13.5px/1.6 ui-monospace,"SF Mono",Menlo,monospace;--pre-bg:var(--h-code-bg);background:linear-gradient(to right,var(--pre-bg) 40%,transparent) left/24px 100% no-repeat local,linear-gradient(to left,var(--pre-bg) 40%,transparent) right/24px 100% no-repeat local,linear-gradient(to right,color-mix(in srgb,var(--h-text) 14%,transparent),transparent) left/12px 100% no-repeat scroll,linear-gradient(to left,color-mix(in srgb,var(--h-text) 14%,transparent),transparent) right/12px 100% no-repeat scroll,var(--pre-bg);padding:14px 16px;border-radius:var(--h-radius-lg);overflow-x:auto;border:1px solid var(--h-border);tab-size:2;position:relative}
+.prose pre{margin:var(--prose-gap) 0;font:13.5px/1.6 ui-monospace,"SF Mono",Menlo,monospace;background:var(--h-code-bg);padding:14px 16px;border-radius:var(--h-radius-lg);overflow-x:auto;border:1px solid var(--h-border);tab-size:2;position:relative}
 .hb-copy{position:absolute;top:8px;right:8px;height:24px;padding:0 8px;border:0;border-radius:var(--h-radius-xs);background:var(--h-surface-elevated);box-shadow:var(--h-shadow-button);color:var(--h-text-muted);font:500 12px var(--h-font-ui);cursor:pointer;opacity:0;transition:opacity var(--h-dur-1) var(--h-ease)}
 :is(pre,figure.code,.hb-pre):hover .hb-copy,.hb-copy:focus-visible{opacity:1}
 .hb-copy:focus-visible{outline:none;box-shadow:var(--h-shadow-button),var(--site-focus-ring)}
@@ -176,6 +176,7 @@ main{min-width:0;padding:48px 0 72px;outline:none;overflow-wrap:break-word}
 .prose pre.numbered .line::before{counter-increment:ln;content:counter(ln);display:inline-block;width:3ch;margin-right:2ch;text-align:right;color:var(--h-text-faint);user-select:none}
 .prose pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
 .prose pre.wrap code{min-width:0}
+@media (max-width:520px){.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 14px}.prose pre code{min-width:0}}
 .prose figure.code{position:relative;margin:1.2em 0;border:1px solid var(--h-border);border-radius:var(--h-radius-lg);background:var(--h-code-bg);overflow:hidden}
 .prose .code-title{padding:8px 72px 8px 16px;border-bottom:1px solid var(--h-border);color:var(--h-text-muted);font:var(--h-weight-medium) var(--h-text-ui)/1.4 var(--h-font-ui);overflow-wrap:anywhere}
 .prose figure.code pre{margin:0;border:0;border-radius:0;position:static}
@@ -365,6 +366,7 @@ a.hb-card:focus-visible { outline: 2px solid var(--h-focus, var(--h-accent)); ou
   --hb-c5: #8a5cc7; --hb-c6: #d0567a; --hb-c7: #4aa3a8; --hb-c8: #7a7a7a;
 }
 .hb-chart-title { font-weight: 500; margin-bottom: 8px; }
+.hb-chart-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--h-text-muted); font-size: var(--h-text-sm); pointer-events: none; }
 .hb-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hb-pie { max-width: 220px; margin: 0 auto; }
 .hb-svg .hb-grid { stroke: var(--h-border); stroke-width: 1; }
@@ -599,7 +601,7 @@ dialog.img-zoom img{display:block;width:auto;height:auto;max-width:100%;max-heig
 .hb-custom.hb-x-links .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: 15px }
 .hb-custom.hb-x-links .links a { color: var(--h-text); text-decoration: underline; text-decoration-color: var(--h-border-strong); text-underline-offset: 4px }
 .hb-custom.hb-x-links .links a:hover { text-decoration-color: currentColor }
-.hb-custom { position: relative !important; isolation: isolate !important; contain: paint !important; overflow: visible !important; }:root{--s-size:16px;--s-lead:1.65;--s-space:0.8;--s-width:640px;--h-radius-lg:10px;--h-radius-xl:14px}
+.hb-custom { position: relative !important; isolation: isolate !important; contain: paint !important; overflow: visible !important; }:root{--s-size:16px;--s-lead:1.65;--s-space:0.75;--s-width:640px;--h-radius-lg:10px;--h-radius-xl:14px}
 :is(.kind-blog,.kind-portfolio){font-family:"Inter Variable",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.65}
 :is(.kind-blog,.kind-portfolio) .frame{max-width:none;padding-inline:max(24px,calc((100% - 640px) / 2)) max(24px,calc((100% - 640px) / 2))}
 :is(.kind-blog,.kind-portfolio) main{max-width:640px;margin-inline:0;padding-top:calc(40px * var(--s-space));padding-bottom:calc(64px * var(--s-space))}
@@ -620,6 +622,7 @@ dialog.img-zoom img{display:block;width:auto;height:auto;max-width:100%;max-heig
 :is(.kind-blog,.kind-portfolio).is-home :is(.hero,.prose) :is(strong,b){color:var(--h-text)}
 :is(.kind-blog,.kind-portfolio).is-home .hero h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}:is(.kind-blog,.kind-portfolio).is-home .hero:not(:has(p)){margin:0}
 :is(.kind-blog,.kind-portfolio).is-home .prose h2{margin:calc(64px * var(--s-space)) 0 calc(12px * var(--s-space))}:is(.kind-blog,.kind-portfolio).is-home .prose>h2:first-child{margin-top:0}:is(.kind-blog,.kind-portfolio).is-home .prose h2+:is(ul.hb-cards.list,ul.posts,.posts-table){margin-top:calc(-6px * var(--s-space))}:is(.kind-blog,.kind-portfolio).is-home .prose :is(ul.hb-cards.list,ul.posts,.posts-table)+h2{margin-top:calc(58px * var(--s-space))}
+:is(.kind-blog,.kind-portfolio).is-home .prose h2{font-size:16px;font-weight:500;letter-spacing:normal;line-height:1.65}
 :is(.kind-blog,.kind-portfolio) .top{position:static;height:auto;min-height:0;align-items:center;padding-top:calc(24px * var(--s-space));padding-bottom:0;background:none;backdrop-filter:none;border-bottom:0}
 :is(.kind-blog,.kind-portfolio) .top nav{margin-left:auto}:is(.kind-blog,.kind-portfolio) .top .top-slot+nav{margin-left:16px}
 @media (max-width:520px){:is(.kind-blog,.kind-portfolio) .top nav{margin-left:-10px}}
@@ -627,7 +630,7 @@ dialog.img-zoom img{display:block;width:auto;height:auto;max-width:100%;max-heig
 :is(.kind-blog,.kind-portfolio) .brand-logo{width:28px;height:28px}
 :is(.kind-blog,.kind-portfolio) .top>:is(.brand,.brand-block){margin-right:auto}
 :is(.kind-blog,.kind-portfolio) .search-open[hidden]{display:none}
-:is(.kind-blog,.kind-portfolio) .section-title{font-family:"Inter Variable",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:22.56px;font-weight:600;letter-spacing:-.012em;color:var(--h-text)}
+:is(.kind-blog,.kind-portfolio) .section-title{font-size:16px;font-weight:500;color:var(--h-text)}
 :is(.kind-blog,.kind-portfolio) .section-title{margin:calc(48px * var(--s-space)) 0 calc(12px * var(--s-space))}
 :is(.kind-blog,.kind-portfolio) .pager{margin-top:calc(48px * var(--s-space));padding-top:16px;border-top:1px solid var(--h-border)}:is(.kind-blog,.kind-portfolio) .pager a{padding:0;border:0;border-radius:0;font-size:inherit;font-weight:var(--h-weight-regular)}:is(.kind-blog,.kind-portfolio) .pager small{color:var(--h-text-faint)}
 @media (hover:hover) and (pointer:fine){:is(.kind-blog,.kind-portfolio) .pager a:hover{background:none;text-decoration:underline;text-decoration-color:var(--h-border-strong);text-underline-offset:3px}}
@@ -639,11 +642,11 @@ dialog.img-zoom img{display:block;width:auto;height:auto;max-width:100%;max-heig
 :is(.kind-blog,.kind-portfolio).is-home .hero p,:is(.kind-blog,.kind-portfolio).is-home .prose :is(p,:is(.kind-blog,.kind-portfolio).is-home blockquote){font-size:16px;color:var(--h-text)}
 :is(.kind-blog,.kind-portfolio) .brand{font-size:15px;font-weight:600}
 :is(.kind-blog,.kind-portfolio) .top nav a,:is(.kind-blog,.kind-portfolio) .top-slot{font-size:14px}
-:is(.kind-blog,.kind-portfolio) .section-title{font-size:15px;font-weight:600;color:var(--h-text)}
+:is(.kind-blog,.kind-portfolio) .section-title{font-size:16px;font-weight:600;color:var(--h-text)}
 :is(.kind-blog,.kind-portfolio) .meta,:is(.kind-blog,.kind-portfolio) .posts time,:is(.kind-blog,.kind-portfolio) .posts .year,:is(.kind-blog,.kind-portfolio) .posts-table td:not(:first-child){font-size:14px;color:var(--h-text-muted)}
 :is(.kind-blog,.kind-portfolio) .post-title,:is(.kind-blog,.kind-portfolio) .hb-cards.list .hb-card-title{font-weight:500}
 :is(.kind-blog,.kind-portfolio) .prose code,:is(.kind-blog,.kind-portfolio) .prose pre{font-size:13.5px;color:var(--h-text)}
-@media (max-width:760px){:root{--s-space:0.8}:is(.kind-blog,.kind-portfolio) .prose ul.hb-cards.list,:is(.kind-blog,.kind-portfolio) :is(ul.posts,.prose ul.posts){margin-inline:-12px}:is(.kind-blog,.kind-portfolio) :is(ul.posts,ul.hb-cards.list) a{padding-inline:12px}:is(.kind-blog,.kind-portfolio) .frame,:is(.kind-blog,.kind-portfolio) .top,:is(.kind-blog,.kind-portfolio) :is(.foot,.foot-slot){padding-inline:16px}:is(.kind-blog,.kind-portfolio) main{padding-top:calc(28px * var(--s-space))}:is(.kind-blog,.kind-portfolio) .top{padding-top:calc(16px * var(--s-space))}}
+@media (max-width:760px){:root{--s-space:0.75}:is(.kind-blog,.kind-portfolio) .prose ul.hb-cards.list,:is(.kind-blog,.kind-portfolio) :is(ul.posts,.prose ul.posts){margin-inline:-12px}:is(.kind-blog,.kind-portfolio) :is(ul.posts,ul.hb-cards.list) a{padding-inline:12px}:is(.kind-blog,.kind-portfolio) .frame,:is(.kind-blog,.kind-portfolio) .top,:is(.kind-blog,.kind-portfolio) :is(.foot,.foot-slot){padding-inline:16px}:is(.kind-blog,.kind-portfolio) main{padding-top:calc(28px * var(--s-space))}:is(.kind-blog,.kind-portfolio) .top{padding-top:calc(16px * var(--s-space))}}
 .post-toc{font-size:var(--h-text-ui);line-height:1.45}.post-toc:not(.is-part) ul{list-style:none;margin:0;padding:0}.post-toc .toc-title{margin:0 0 8px;color:var(--h-text-faint);font-size:var(--h-text-sm);font-weight:var(--h-weight-medium)}
 .post-toc:not(.is-part) li a{display:block;padding:3px 0 3px 12px;border-left:1px solid var(--h-border);color:var(--h-text-muted);text-decoration:none;overflow-wrap:break-word}.post-toc:not(.is-part) li.l3 a{padding-left:24px}.post-toc:not(.is-part) a[aria-current]{color:var(--h-text);border-left-color:var(--h-text)}
 @media (hover:hover) and (pointer:fine){.post-toc:not(.is-part) li a:hover{color:var(--h-text)}}.post-toc a:focus-visible{outline:none;box-shadow:var(--site-focus-ring);border-radius:var(--h-radius-sm)}
