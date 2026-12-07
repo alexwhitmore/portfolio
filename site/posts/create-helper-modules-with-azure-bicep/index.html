@@ -43,17 +43,21 @@
 
 <main id="main" tabindex="-1">
 <article class="note post has-toc">
-<header class="note-head"><h1>Create Helper Modules with Azure Bicep</h1><p class="meta"><time datetime="2024-06-16">Jun 16, 2024</time> · <span class="reading-time">3 min read</span></p></header>
+<header class="note-head"><h1>Create Helper Modules with Azure Bicep</h1><p class="meta"><time datetime="2024-06-16">Jun 16, 2024</time> · <span class="updated">Updated <time datetime="2026-12-07">Dec 7, 2026</time></span> · <span class="reading-time">3 min read</span></p></header>
 <nav class="post-toc is-side" aria-label="On this page" data-toc><div class="toc-in"><p class="toc-title">On this page</p><ul><li class="l2"><a href="#what-is-azure-bicep"><span class="toc-text">What is Azure Bicep?</span></a></li><li class="l2"><a href="#what-are-bicep-modules"><span class="toc-text">What are Bicep modules?</span></a></li><li class="l2"><a href="#why-should-i-use-modules"><span class="toc-text">Why should I use modules?</span></a></li><li class="l2"><a href="#problem"><span class="toc-text">Problem</span></a></li><li class="l2"><a href="#solution"><span class="toc-text">Solution</span></a></li><li class="l2"><a href="#summary"><span class="toc-text">Summary</span></a></li></ul></div></nav><div class="prose">
 <h2 id="what-is-azure-bicep"><a class="anchor" href="#what-is-azure-bicep" aria-hidden="true" tabindex="-1">#</a>What is Azure Bicep?</h2>
 <p><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep" rel="noopener" class="external">Bicep</a> is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.</p>
+<p>Update, December 2026: Bicep now has user-defined functions, which do this job without a module. I wrote about the switch in <a href="../../posts/create-user-defined-functions-with-azure-bicep/" class="internal">Create User Defined Functions with Azure Bicep</a>. Modules are still the right tool when the shared code deploys resources.</p>
 <figure class="code"><figcaption class="code-title">storage-account.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-function">@description</span>(<span class="tok-string">'Optional. The location of the resource to be deployed in to.'</span>)
 <span class="tok-keyword">param</span> location <span class="tok-type">string</span> = <span class="tok-function">resourceGroup</span>().<span class="tok-property">location</span>
 
 <span class="tok-function">@description</span>(<span class="tok-string">'Required. The name of the Storage Account resource.'</span>)
 <span class="tok-keyword">param</span> storageAccountName <span class="tok-type">string</span>
 
-<span class="tok-keyword">resource</span> storageAccount <span class="tok-string">'Microsoft.Storage/storageAccounts@2021-06-01'</span> = {
+<span class="tok-function">@description</span>(<span class="tok-string">'Optional. Network rules for the Storage Account.'</span>)
+<span class="tok-keyword">param</span> networkAcls <span class="tok-type">object</span> = {}
+
+<span class="tok-keyword">resource</span> storageAccount <span class="tok-string">'Microsoft.Storage/storageAccounts@2023-05-01'</span> = {
   <span class="tok-property">name</span>: storageAccountName
   <span class="tok-property">location</span>: location
   <span class="tok-property">sku</span>: {
@@ -62,6 +66,7 @@
   <span class="tok-property">kind</span>: <span class="tok-string">'StorageV2'</span>
   <span class="tok-property">properties</span>: {
     <span class="tok-property">accessTier</span>: <span class="tok-string">'Hot'</span>
+    <span class="tok-property">networkAcls</span>: <span class="tok-function">empty</span>(networkAcls) ? <span class="tok-property">null</span> : networkAcls
   }
 }</code></pre></figure>
 <p>A Bicep resource that deploys a standard Azure Storage account.</p>
@@ -87,7 +92,7 @@
   <span class="tok-property">params</span>: {
     <span class="tok-property">storageAccountName</span>: storageAccountName
     <span class="tok-property">networkAcls</span>: {
-      <span class="tok-property">defaultAction</span>: <span class="tok-string">'deny'</span>
+      <span class="tok-property">defaultAction</span>: <span class="tok-string">'Deny'</span>
       <span class="tok-comment">// ipRules: IPRule[]</span>
       <span class="tok-property">ipRules</span>: [
         {
@@ -145,7 +150,7 @@
   <span class="tok-property">params</span>: {
     <span class="tok-property">storageAccountName</span>: storageAccountName
     <span class="tok-property">networkAcls</span>: {
-      <span class="tok-property">defaultAction</span>: <span class="tok-string">'deny'</span>
+      <span class="tok-property">defaultAction</span>: <span class="tok-string">'Deny'</span>
       <span class="tok-property">ipRules</span>: ipRangeHelper.<span class="tok-property">outputs</span>.<span class="tok-property">storageFormat</span>
     }
   }

@@ -1,5 +1,6 @@
 ---
 date: 2024-08-11
+updated: 2026-12-07
 description: "Write your own Bicep functions to keep repeated logic consistent, and how they replaced my helper modules."
 ---
 
@@ -15,8 +16,7 @@ Unlike the [standard Bicep functions](https://learn.microsoft.com/en-us/azure/az
 
 ## Limitations
 
-- The function can't access variables.
-- The function can only use parameters that are defined in the function.
+- The function can only use its own parameters, plus variables from the same file (Bicep 0.30 or newer) or variables you import (0.31 or newer).
 - The function can't use the reference function or any of the list functions.
 - Parameters for the function can't have default values.
 
@@ -42,44 +42,47 @@ The output:
 Here's a practical example of a user-defined function that generates network configurations based on the deployment environment:
 
 ```bicep network-config.bicep
+@export()
 @description('Generates network configuration based on environment.')
-func getNetworkConfig(env string) object {
-  var baseConfig = {
-    addressPrefix: '10.0.0.0/16'
-    subnets: [
-      {
-        name: 'default'
-        addressPrefix: '10.0.0.0/24'
-      }
-      {
-        name: 'AzureBastionSubnet'
-        addressPrefix: '10.0.1.0/27'
-      }
-    ]
-  }
-
-  return env == 'Production' ? union(baseConfig, {
-    ddosProtection: true
-    firewallRules: [
-      {
-        name: 'AllowCorporate'
-        startIpAddress: '203.0.113.0'
-        endIpAddress: '203.0.113.255'
-      }
-    ]
-  }) : baseConfig
-}
+func getNetworkConfig(env string) object => union({
+  addressPrefix: '10.0.0.0/16'
+  subnets: [
+    {
+      name: 'default'
+      addressPrefix: '10.0.0.0/24'
+    }
+    {
+      name: 'AzureBastionSubnet'
+      addressPrefix: '10.0.1.0/27'
+    }
+  ]
+}, env == 'Production' ? {
+  ddosProtection: true
+  firewallRules: [
+    {
+      name: 'AllowCorporate'
+      startIpAddress: '203.0.113.0'
+      endIpAddress: '203.0.113.255'
+    }
+  ]
+} : {})
 ```
 
-This function takes an environment parameter and returns a different network configuration based on whether it's a production environment or not.
+A function body is a single expression after `=>`, so there's no `var` or `return` inside it. Here `union` merges the base settings with the production extras, or with an empty object everywhere else.
 
 Here's how you would use this function in your main Bicep file:
 
 ```bicep main.bicep
-param environment string = 'Production'
-var vnetConfig = getNetworkConfig(environment)
+import { getNetworkConfig } from 'network-config.bicep'
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-03-01' = {
+param location string = resourceGroup().location
+param environment string = 'Production'
+param ddosProtectionPlanId string = ''
+
+var vnetConfig = getNetworkConfig(environment)
+var useDdosProtection = vnetConfig.?ddosProtection ?? false
+
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-05-01' = {
   name: 'myVNet'
   location: location
   properties: {
@@ -88,13 +91,19 @@ resource virtualNetwork 'Microsoft.Network/virtualNetworks@2021-03-01' = {
         vnetConfig.addressPrefix
       ]
     }
-    subnets: vnetConfig.subnets
-    ddosProtectionPlan: {
-      id: vnetConfig.ddosProtection ? ddosProtectionPlan.id : null
-    }
+    subnets: [for subnet in vnetConfig.subnets: {
+      name: subnet.name
+      properties: {
+        addressPrefix: subnet.addressPrefix
+      }
+    }]
+    enableDdosProtection: useDdosProtection
+    ddosProtectionPlan: useDdosProtection ? { id: ddosProtectionPlanId } : null
   }
 }
 ```
+
+`ddosProtection` only exists in production, so `.?` reads it safely and `?? false` covers every other environment.
 
 In production, the function returns:
 
@@ -164,8 +173,8 @@ This approach served me well for years, and it still has its merits. Some benefi
 
 User-defined functions have several advantages over helper modules:
 
-- Faster execution, as functions are evaluated during template compilation rather than at deployment time.
-- Easy parameterization and use within the same file, eliminating the need for a separate deployment scope.
+- No nested deployment. A module becomes its own deployment, while a function is just an expression in the same template.
+- Easy parameterization and use within the same file, or in other files through `@export()` and `import`.
 - Ideal for simple, repetitive logic that doesn't involve resource creation.
 
 While both approaches have their place, the introduction of user-defined functions has significantly streamlined many of our common tasks in Bicep.
@@ -206,7 +215,7 @@ module storageAccountModule '../storage-account.bicep' = {
   params: {
     storageAccountName: storageAccountName
     networkAcls: {
-      defaultAction: 'deny'
+      defaultAction: 'Deny'
       ipRules: storageIpFormat()
     }
   }
@@ -230,8 +239,9 @@ The outputs from these functions are:
     "action": "Allow"
   }
 ]
+```
 
-// Cosmos DB output
+```json title="Cosmos DB output"
 [
   {
     "ipAddressOrRange": "192.0.2.0/24"
@@ -245,4 +255,4 @@ The IP addresses are the same, but each resource wants them in a different shape
 
 User-defined functions in Bicep provide a powerful way to reduce code duplication and enforce consistent logic within your infrastructure-as-code. They offer the flexibility to create both simple and complex functions, allowing you to encapsulate logic as needed.
 
-By using functions instead of helper modules, you can achieve the same benefits of code reuse and consistency while avoiding the additional overhead associated with module deployment. This approach makes them more efficient and easier to maintain.
+By using functions instead of helper modules, you can achieve the same benefits of code reuse and consistency without an extra deployment for every helper. This approach makes them more efficient and easier to maintain.

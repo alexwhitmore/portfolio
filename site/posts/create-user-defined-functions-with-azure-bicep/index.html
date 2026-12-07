@@ -43,7 +43,7 @@
 
 <main id="main" tabindex="-1">
 <article class="note post has-toc">
-<header class="note-head"><h1>Create User Defined Functions with Azure Bicep</h1><p class="meta"><time datetime="2024-08-11">Aug 11, 2024</time> · <span class="reading-time">4 min read</span></p></header>
+<header class="note-head"><h1>Create User Defined Functions with Azure Bicep</h1><p class="meta"><time datetime="2024-08-11">Aug 11, 2024</time> · <span class="updated">Updated <time datetime="2026-12-07">Dec 7, 2026</time></span> · <span class="reading-time">4 min read</span></p></header>
 <nav class="post-toc is-side" aria-label="On this page" data-toc><div class="toc-in"><p class="toc-title">On this page</p><ul><li class="l2"><a href="#what-is-azure-bicep"><span class="toc-text">What is Azure Bicep?</span></a></li><li class="l2"><a href="#what-are-user-defined-functions"><span class="toc-text">What are user-defined functions?</span></a></li><li class="l2"><a href="#limitations"><span class="toc-text">Limitations</span></a></li><li class="l2"><a href="#your-first-function"><span class="toc-text">Your first function</span></a></li><li class="l2"><a href="#examples"><span class="toc-text">Examples</span></a></li><li class="l2"><a href="#what-i-did-before-functions"><span class="toc-text">What I did before functions</span></a></li><li class="l2"><a href="#how-i-use-functions-today"><span class="toc-text">How I use functions today</span></a></li><li class="l2"><a href="#conclusion"><span class="toc-text">Conclusion</span></a></li></ul></div></nav><div class="prose">
 <h2 id="what-is-azure-bicep"><a class="anchor" href="#what-is-azure-bicep" aria-hidden="true" tabindex="-1">#</a>What is Azure Bicep?</h2>
 <p><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep" rel="noopener" class="external">Bicep</a> is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.</p>
@@ -51,7 +51,7 @@
 <h2 id="what-are-user-defined-functions"><a class="anchor" href="#what-are-user-defined-functions" aria-hidden="true" tabindex="-1">#</a>What are user-defined functions?</h2>
 <p>Unlike the <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-functions" rel="noopener" class="external">standard Bicep functions</a> that every Bicep file can use, user-defined functions are ones you write yourself. They help when a complicated expression repeats across your Bicep files and the logic has to stay consistent.</p>
 <h2 id="limitations"><a class="anchor" href="#limitations" aria-hidden="true" tabindex="-1">#</a>Limitations</h2>
-<ul><li>The function can&#39;t access variables.</li><li>The function can only use parameters that are defined in the function.</li><li>The function can&#39;t use the reference function or any of the list functions.</li><li>Parameters for the function can&#39;t have default values.</li></ul>
+<ul><li>The function can only use its own parameters, plus variables from the same file (Bicep 0.30 or newer) or variables you import (0.31 or newer).</li><li>The function can&#39;t use the reference function or any of the list functions.</li><li>Parameters for the function can&#39;t have default values.</li></ul>
 <h2 id="your-first-function"><a class="anchor" href="#your-first-function" aria-hidden="true" tabindex="-1">#</a>Your first function</h2>
 <figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-comment">// user-defined functions structure</span>
 <span class="tok-keyword">func</span> &lt;name&gt; (&lt;argument&gt; &lt;<span class="tok-keyword">type</span>&gt;, ...) &lt;return-<span class="tok-keyword">type</span>&gt; =&gt; &lt;expression&gt;
@@ -63,39 +63,42 @@
 <div class="table"><table><thead><tr><th style="text-align:left">Function name</th><th style="text-align:left">Argument type</th><th style="text-align:left">Output</th></tr></thead><tbody><tr><td style="text-align:left">myFirstFunction</td><td style="text-align:left">string</td><td style="text-align:left">Your first message is Hello, World!</td></tr></tbody></table></div>
 <h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true" tabindex="-1">#</a>Examples</h2>
 <p>Here&#39;s a practical example of a user-defined function that generates network configurations based on the deployment environment:</p>
-<figure class="code"><figcaption class="code-title">network-config.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-function">@description</span>(<span class="tok-string">'Generates network configuration based on environment.'</span>)
-<span class="tok-keyword">func</span> <span class="tok-function">getNetworkConfig</span>(env <span class="tok-type">string</span>) <span class="tok-type">object</span> {
-  <span class="tok-keyword">var</span> baseConfig = {
-    <span class="tok-property">addressPrefix</span>: <span class="tok-string">'10.0.0.0/16'</span>
-    <span class="tok-property">subnets</span>: [
-      {
-        <span class="tok-property">name</span>: <span class="tok-string">'default'</span>
-        <span class="tok-property">addressPrefix</span>: <span class="tok-string">'10.0.0.0/24'</span>
-      }
-      {
-        <span class="tok-property">name</span>: <span class="tok-string">'AzureBastionSubnet'</span>
-        <span class="tok-property">addressPrefix</span>: <span class="tok-string">'10.0.1.0/27'</span>
-      }
-    ]
-  }
-
-  return env == <span class="tok-string">'Production'</span> ? <span class="tok-function">union</span>(baseConfig, {
-    <span class="tok-property">ddosProtection</span>: <span class="tok-number">true</span>
-    <span class="tok-property">firewallRules</span>: [
-      {
-        <span class="tok-property">name</span>: <span class="tok-string">'AllowCorporate'</span>
-        <span class="tok-property">startIpAddress</span>: <span class="tok-string">'203.0.113.0'</span>
-        <span class="tok-property">endIpAddress</span>: <span class="tok-string">'203.0.113.255'</span>
-      }
-    ]
-  }) : baseConfig
-}</code></pre></figure>
-<p>This function takes an environment parameter and returns a different network configuration based on whether it&#39;s a production environment or not.</p>
+<figure class="code"><figcaption class="code-title">network-config.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-function">@export</span>()
+<span class="tok-function">@description</span>(<span class="tok-string">'Generates network configuration based on environment.'</span>)
+<span class="tok-keyword">func</span> <span class="tok-function">getNetworkConfig</span>(env <span class="tok-type">string</span>) <span class="tok-type">object</span> =&gt; <span class="tok-function">union</span>({
+  <span class="tok-property">addressPrefix</span>: <span class="tok-string">'10.0.0.0/16'</span>
+  <span class="tok-property">subnets</span>: [
+    {
+      <span class="tok-property">name</span>: <span class="tok-string">'default'</span>
+      <span class="tok-property">addressPrefix</span>: <span class="tok-string">'10.0.0.0/24'</span>
+    }
+    {
+      <span class="tok-property">name</span>: <span class="tok-string">'AzureBastionSubnet'</span>
+      <span class="tok-property">addressPrefix</span>: <span class="tok-string">'10.0.1.0/27'</span>
+    }
+  ]
+}, env == <span class="tok-string">'Production'</span> ? {
+  <span class="tok-property">ddosProtection</span>: <span class="tok-number">true</span>
+  <span class="tok-property">firewallRules</span>: [
+    {
+      <span class="tok-property">name</span>: <span class="tok-string">'AllowCorporate'</span>
+      <span class="tok-property">startIpAddress</span>: <span class="tok-string">'203.0.113.0'</span>
+      <span class="tok-property">endIpAddress</span>: <span class="tok-string">'203.0.113.255'</span>
+    }
+  ]
+} : {})</code></pre></figure>
+<p>A function body is a single expression after <code>=&gt;</code>, so there&#39;s no <code>var</code> or <code>return</code> inside it. Here <code>union</code> merges the base settings with the production extras, or with an empty object everywhere else.</p>
 <p>Here&#39;s how you would use this function in your main Bicep file:</p>
-<figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">param</span> environment <span class="tok-type">string</span> = <span class="tok-string">'Production'</span>
-<span class="tok-keyword">var</span> vnetConfig = <span class="tok-function">getNetworkConfig</span>(environment)
+<figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">import</span> { getNetworkConfig } from <span class="tok-string">'network-config.bicep'</span>
 
-<span class="tok-keyword">resource</span> virtualNetwork <span class="tok-string">'Microsoft.Network/virtualNetworks@2021-03-01'</span> = {
+<span class="tok-keyword">param</span> location <span class="tok-type">string</span> = <span class="tok-function">resourceGroup</span>().<span class="tok-property">location</span>
+<span class="tok-keyword">param</span> environment <span class="tok-type">string</span> = <span class="tok-string">'Production'</span>
+<span class="tok-keyword">param</span> ddosProtectionPlanId <span class="tok-type">string</span> = <span class="tok-string">''</span>
+
+<span class="tok-keyword">var</span> vnetConfig = <span class="tok-function">getNetworkConfig</span>(environment)
+<span class="tok-keyword">var</span> useDdosProtection = vnetConfig.?ddosProtection ?? <span class="tok-number">false</span>
+
+<span class="tok-keyword">resource</span> virtualNetwork <span class="tok-string">'Microsoft.Network/virtualNetworks@2024-05-01'</span> = {
   <span class="tok-property">name</span>: <span class="tok-string">'myVNet'</span>
   <span class="tok-property">location</span>: location
   <span class="tok-property">properties</span>: {
@@ -104,12 +107,17 @@
         vnetConfig.<span class="tok-property">addressPrefix</span>
       ]
     }
-    <span class="tok-property">subnets</span>: vnetConfig.<span class="tok-property">subnets</span>
-    <span class="tok-property">ddosProtectionPlan</span>: {
-      <span class="tok-property">id</span>: vnetConfig.<span class="tok-property">ddosProtection</span> ? ddosProtectionPlan.<span class="tok-property">id</span> : <span class="tok-number">null</span>
-    }
+    <span class="tok-property">subnets</span>: [<span class="tok-keyword">for</span> subnet <span class="tok-keyword">in</span> vnetConfig.<span class="tok-property">subnets</span>: {
+      <span class="tok-property">name</span>: subnet.<span class="tok-property">name</span>
+      <span class="tok-property">properties</span>: {
+        <span class="tok-property">addressPrefix</span>: subnet.<span class="tok-property">addressPrefix</span>
+      }
+    }]
+    <span class="tok-property">enableDdosProtection</span>: useDdosProtection
+    <span class="tok-property">ddosProtectionPlan</span>: useDdosProtection ? { <span class="tok-property">id</span>: ddosProtectionPlanId } : <span class="tok-number">null</span>
   }
 }</code></pre></figure>
+<p><code>ddosProtection</code> only exists in production, so <code>.?</code> reads it safely and <code>?? false</code> covers every other environment.</p>
 <p>In production, the function returns:</p>
 <figure class="code"><figcaption class="code-title">Production output</figcaption><pre data-lang="json"><code class="language-json">{
   <span class="tok-property">"addressPrefix"</span>: <span class="tok-string">"10.0.0.0/16"</span>,
@@ -159,7 +167,7 @@
 <p>This approach served me well for years, and it still has its merits. Some benefits of using helper modules include:</p>
 <ul><li>The ability to encapsulate complex logic and include resource definitions if needed.</li><li>The flexibility to return multiple outputs of various types.</li></ul>
 <p>User-defined functions have several advantages over helper modules:</p>
-<ul><li>Faster execution, as functions are evaluated during template compilation rather than at deployment time.</li><li>Easy parameterization and use within the same file, eliminating the need for a separate deployment scope.</li><li>Ideal for simple, repetitive logic that doesn&#39;t involve resource creation.</li></ul>
+<ul><li>No nested deployment. A module becomes its own deployment, while a function is just an expression in the same template.</li><li>Easy parameterization and use within the same file, or in other files through <code>@export()</code> and <code>import</code>.</li><li>Ideal for simple, repetitive logic that doesn&#39;t involve resource creation.</li></ul>
 <p>While both approaches have their place, the introduction of user-defined functions has significantly streamlined many of our common tasks in Bicep.</p>
 <h2 id="how-i-use-functions-today"><a class="anchor" href="#how-i-use-functions-today" aria-hidden="true" tabindex="-1">#</a>How I use functions today</h2>
 <p>I&#39;ve moved all our helper logic from helper modules to user-defined functions. This change has been particularly beneficial for handling structured IP range inputs, which are required by many of our resources but often in different formats.</p>
@@ -190,7 +198,7 @@
   <span class="tok-property">params</span>: {
     <span class="tok-property">storageAccountName</span>: storageAccountName
     <span class="tok-property">networkAcls</span>: {
-      <span class="tok-property">defaultAction</span>: <span class="tok-string">'deny'</span>
+      <span class="tok-property">defaultAction</span>: <span class="tok-string">'Deny'</span>
       <span class="tok-property">ipRules</span>: <span class="tok-function">storageIpFormat</span>()
     }
   }
@@ -209,10 +217,8 @@
     <span class="tok-property">"value"</span>: <span class="tok-string">"192.0.2.0/24"</span>,
     <span class="tok-property">"action"</span>: <span class="tok-string">"Allow"</span>
   }
-]
-
-<span class="tok-comment">// Cosmos DB output</span>
-[
+]</code></pre></figure>
+<figure class="code"><figcaption class="code-title">Cosmos DB output</figcaption><pre data-lang="json"><code class="language-json">[
   {
     <span class="tok-property">"ipAddressOrRange"</span>: <span class="tok-string">"192.0.2.0/24"</span>
   }
@@ -220,7 +226,7 @@
 <p>The IP addresses are the same, but each resource wants them in a different shape with different parameter names. That makes it a good job for a function: one place to get the format right.</p>
 <h2 id="conclusion"><a class="anchor" href="#conclusion" aria-hidden="true" tabindex="-1">#</a>Conclusion</h2>
 <p>User-defined functions in Bicep provide a powerful way to reduce code duplication and enforce consistent logic within your infrastructure-as-code. They offer the flexibility to create both simple and complex functions, allowing you to encapsulate logic as needed.</p>
-<p>By using functions instead of helper modules, you can achieve the same benefits of code reuse and consistency while avoiding the additional overhead associated with module deployment. This approach makes them more efficient and easier to maintain.</p>
+<p>By using functions instead of helper modules, you can achieve the same benefits of code reuse and consistency without an extra deployment for every helper. This approach makes them more efficient and easier to maintain.</p>
 </div>
 <nav class="pager" aria-label="More pages"><a class="prev" href="../../posts/create-helper-modules-with-azure-bicep/"><small>Older</small>Create Helper Modules with Azure Bicep</a></nav>
 </article>

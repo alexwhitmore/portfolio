@@ -1,11 +1,14 @@
 ---
 date: 2024-06-16
+updated: 2026-12-07
 description: "Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions."
 ---
 
 ## What is Azure Bicep?
 
 [Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep) is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.
+
+Update, December 2026: Bicep now has user-defined functions, which do this job without a module. I wrote about the switch in [[Create User Defined Functions with Azure Bicep|Create User Defined Functions with Azure Bicep]]. Modules are still the right tool when the shared code deploys resources.
 
 ```bicep storage-account.bicep
 @description('Optional. The location of the resource to be deployed in to.')
@@ -14,7 +17,10 @@ param location string = resourceGroup().location
 @description('Required. The name of the Storage Account resource.')
 param storageAccountName string
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2021-06-01' = {
+@description('Optional. Network rules for the Storage Account.')
+param networkAcls object = {}
+
+resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: storageAccountName
   location: location
   sku: {
@@ -23,6 +29,7 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2021-06-01' = {
   kind: 'StorageV2'
   properties: {
     accessTier: 'Hot'
+    networkAcls: empty(networkAcls) ? null : networkAcls
   }
 }
 ```
@@ -64,7 +71,7 @@ module storageAccountModule '../storage-account.bicep' = {
   params: {
     storageAccountName: storageAccountName
     networkAcls: {
-      defaultAction: 'deny'
+      defaultAction: 'Deny'
       // ipRules: IPRule[]
       ipRules: [
         {
@@ -137,7 +144,7 @@ module storageAccountModule '../storage-account.bicep' = {
   params: {
     storageAccountName: storageAccountName
     networkAcls: {
-      defaultAction: 'deny'
+      defaultAction: 'Deny'
       ipRules: ipRangeHelper.outputs.storageFormat
     }
   }
