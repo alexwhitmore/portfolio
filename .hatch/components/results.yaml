@@ -1,0 +1,86 @@
+title: Results
+description: One headline result with before and after, then a row of smaller results.
+icon: ↘
+keywords: stats numbers benchmark before after
+keys:
+  before:
+    type: text
+    required: true
+    doc: The headline number before, like 69
+  after:
+    type: text
+    required: true
+    doc: The headline number after, like 0
+  beforeLabel:
+    type: text
+    doc: Small caption under the before number, like Open WebUI
+  afterLabel:
+    type: text
+    doc: Small caption under the after number
+  label:
+    type: text
+    required: true
+    doc: What the headline number counts
+  note:
+    type: text
+    doc: Where the headline number comes from, in small print
+  items:
+    type: items
+    doc: Smaller results under the headline
+    keys:
+      value:
+        type: text
+        required: true
+        doc: The result, like 13x
+      label:
+        type: text
+        required: true
+        doc: What it means, in a few words
+      detail:
+        type: text
+        doc: The raw numbers, like 191 ms to 14 ms
+example: |
+  before: "69"
+  after: "0"
+  beforeLabel: Open WebUI
+  afterLabel: With my editor
+  label: other lines rewritten when you change one word
+  note: Median of 103 READMEs
+  items:
+    - value: 191 → 14 ms
+      label: per keystroke in a 500 KB file
+      detail: 14x less
+template: |
+  <figure class="results">
+    <div class="lead">
+      <p class="pair"><span class="side"><span class="was">{{before}}</span>{{#if beforeLabel}}<span class="cap">{{beforeLabel}}</span>{{/if}}</span><span class="arrow" aria-label="to">→</span><span class="side"><span class="now">{{after}}</span>{{#if afterLabel}}<span class="cap">{{afterLabel}}</span>{{/if}}</span></p>
+      <p class="what">{{label}}</p>
+      {{#if note}}<p class="note">{{note}}</p>{{/if}}
+    </div>
+    {{#if items}}<ul class="row">{{#each items}}<li><span class="value">{{value}}</span><span class="label">{{label}}</span>{{#if detail}}<span class="detail">{{detail}}</span>{{/if}}</li>{{/each}}</ul>{{/if}}
+  </figure>
+style: |
+  .results { margin: 0; display: grid; gap: 12px; }
+  .lead, .row li { border: 1px solid var(--h-border); border-radius: var(--h-radius, 10px); background: var(--h-surface); }
+  .lead { padding: 22px 24px 20px; }
+  .pair { margin: 0; display: flex; align-items: baseline; gap: 14px; font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .side { display: flex; flex-direction: column; gap: 8px; }
+  .cap { font-size: 14px; line-height: 1.2; letter-spacing: 0; font-weight: 400; color: var(--h-text-muted); }
+  .was { color: var(--h-text-muted); }
+  .arrow { color: var(--h-text-muted); font-size: 0.6em; align-self: flex-start; margin-top: 0.3em; }
+  .now { color: var(--h-accent); }
+  .what { margin: 12px 0 0; font-size: 17px; line-height: 1.4; color: var(--h-text); }
+  .note { margin: 4px 0 0; font-size: 14px; color: var(--h-text-muted); }
+  .row { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .row li { padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .value { font-size: 26px; white-space: nowrap; line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; color: var(--h-text); font-variant-numeric: tabular-nums; }
+  .label { font-size: 15px; line-height: 1.35; color: var(--h-text); }
+  .detail { margin-top: auto; padding-top: 4px; font-size: 14px; color: var(--h-text-muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 520px) {
+    .lead { padding: 18px 18px 16px; }
+    .pair { font-size: 48px; }
+    .row { grid-template-columns: 1fr; gap: 8px; }
+    .row li { padding: 14px 16px 12px; }
+    .value { font-size: 28px; }
+    .detail { padding-top: 2px; }
+  }

@@ -5,7 +5,26 @@ description: "Open WebUI's file editor rewrites dozens of lines when you change 
 
 Change one word of a README in Open WebUI's file editor, save it, and the diff shows dozens of lines you never touched. I swapped in the editor I built for [[Hatch]] to see if that fixes it, and measured what else changed.
 
-**Short version:** in my fork, a one-word edit goes from rewriting a median of 69 other lines to none. Typing in a 500 KB file takes 13x less work per keystroke, and the editor loads about a quarter of the JavaScript.
+Here's what changed in my fork:
+
+```results
+before: "69"
+after: "0"
+beforeLabel: Open WebUI
+afterLabel: With my editor
+label: lines you didn't touch, rewritten by a one-word edit
+note: Median across 103 READMEs
+items:
+  - value: 191 → 14 ms
+    label: of work per keystroke in a 500 KB file
+    detail: 14x less
+  - value: 566 → 384 ms
+    label: to open a 500 KB file
+    detail: 1.5x faster
+  - value: 903 → 217 KB
+    label: JavaScript to load the editor, gzipped
+    detail: 4.2x smaller
+```
 
 ## Try it
 
@@ -44,16 +63,6 @@ Tiptap never sees the Markdown, so the rewrites come from the conversion on eith
 ## The numbers
 
 I kept the same component and props, swapping only the editor. Browser measurements are medians of 5 runs in Chromium.
-
-```chart
-type: bar
-title: Percent of before, lower is better
-values: true
-labels: [Rewrites, Typing, Memory, JS, Opening]
-series:
-  - title: Percent of before
-    data: [0, 7, 38, 24, 68]
-```
 
 | | Before | After |
 | :-- | --: | --: |
