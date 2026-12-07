@@ -64,7 +64,7 @@ series:
 | JS heap with that file open | 30.7 MB | 11.7 MB |
 | JS to open the editor (gzip) | 903 KB | 217 KB |
 
-The new editor also loads 9 KB of CSS, which isn't in that last figure. The one regression: total JS and CSS for the whole app went from 16.39 MB to 16.48 MB (about 0.6% more), because Tiptap still ships for the chat box.
+The new editor also loads 9 KB of CSS, which isn't in that last figure. The one regression is that total JS and CSS for the whole app went from 16.39 MB to 16.48 MB (about 0.6% more), because Tiptap still ships for the chat box.
 
 ## The code
 
