@@ -12,14 +12,14 @@ before: "69"
 after: "0"
 beforeLabel: Open WebUI
 afterLabel: With my editor
-label: lines you didn't touch, rewritten by a one-word edit
+label: Lines you didn't touch, rewritten by a one-word edit
 note: Median across 103 READMEs
 items:
   - value: 191 → 14 ms
-    label: of work per keystroke in a 500 KB file
-    detail: 14x less
+    label: Main-thread time per keystroke in a 500 KB file
+    detail: 14x faster
   - value: 566 → 384 ms
-    label: to open a 500 KB file
+    label: Time to open a 500 KB file
     detail: 1.5x faster
   - value: 903 → 217 KB
     label: JavaScript to load the editor, gzipped
