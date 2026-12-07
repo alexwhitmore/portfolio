@@ -6,7 +6,7 @@ description: "Use helper modules to assist with repetitive tasks like handling I
 
 ## What is Azure Bicep?
 
-[Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep) is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.
+[Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep) is Microsoft's language for deploying Azure resources. You describe the resources you want, and Azure works out how to create or update them.
 
 Update, December 2026: Bicep now has user-defined functions, which do this job without a module. I wrote about the switch in [[Create User Defined Functions with Azure Bicep|Create User Defined Functions with Azure Bicep]]. Modules are still the right tool when the shared code deploys resources.
 
@@ -63,7 +63,7 @@ This helps when you need the same values throughout your code base, such as IP a
 
 ## Problem
 
-Take IP addresses as an example. Each resource expects them in its own format, which makes infrastructure harder to manage. An incorrect format can result in deployment errors or connectivity issues, causing potential downtime. For example:
+Take IP addresses. Each resource expects them in its own format, and getting one wrong means a failed deployment or a service that can't be reached. For example:
 
 ```bicep main.bicep
 module storageAccountModule '../storage-account.bicep' = {
@@ -84,7 +84,7 @@ module storageAccountModule '../storage-account.bicep' = {
 }
 ```
 
-The `IPRule` arrays are made up of objects with two values inside: **action** and **value**. Action is the action of the IP rule which has a type of `'Allow' | 'Deny'`, and value specifies the IP or IP range in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) format.
+The `IPRule` arrays are made up of objects with two values inside: **action** and **value**. Action is `'Allow'` or `'Deny'`, and value is the IP or IP range in [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) format.
 
 That configuration is valid for storage accounts, but it doesn't work for Cosmos DB:
 
@@ -107,7 +107,7 @@ Here, `ipAddressOrRange` is the only valid field in `IPRule`.
 
 ## Solution
 
-To avoid misconfigurations or a large variable containing all IP addresses at the top of all your Bicep files, you can make use of a helper module.
+Instead of copying a big list of IP addresses to the top of every Bicep file, put the list and the formatting in a helper module.
 
 ```bicep ip-range-helper.bicep
 var whiteListedIps = [
@@ -161,4 +161,4 @@ module cosmos '../cosmos.bicep' = {
 
 ## Summary
 
-Bicep modules make code easier to read and reuse, and they are also a good tool for repetitive tasks and for keeping your infrastructure consistent. A helper module lets you define a format once and use it everywhere.
+Modules make Bicep easier to read and reuse, and they work for repeated chores too. A helper module lets you define a format once and use it everywhere.

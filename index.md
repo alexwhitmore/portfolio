@@ -4,7 +4,7 @@ publish: true
 
 # Alex Whitmore
 
-Senior Engineer working on DevOps and cloud infrastructure. Outside work I'm usually climbing, hiking or biking.
+Senior engineer working on DevOps and cloud infrastructure. Outside work I'm usually climbing, hiking or biking.
 
 ## Work
 

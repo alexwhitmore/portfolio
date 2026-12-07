@@ -5,7 +5,7 @@ description: "My background in DevOps and cloud infrastructure, and what I do ou
 
 # About
 
-I'm Alex Whitmore, a Senior Engineer at a Fortune 500 company. I work on DevOps and cloud infrastructure: building infrastructure, managing systems and helping with release management.
+I'm Alex, a senior engineer working on DevOps and cloud infrastructure. Most days that means building infrastructure, keeping systems running and helping get releases out the door.
 
 I spend as much free time as I can outdoors, rock climbing, hiking, camping or biking.
 

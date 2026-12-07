@@ -46,7 +46,7 @@
 <header class="note-head"><h1>Create Helper Modules with Azure Bicep</h1><p class="meta"><time datetime="2024-06-16">Jun 16, 2024</time> · <span class="updated">Updated <time datetime="2026-12-07">Dec 7, 2026</time></span> · <span class="reading-time">3 min read</span></p></header>
 <nav class="post-toc is-side" aria-label="On this page" data-toc><div class="toc-in"><p class="toc-title">On this page</p><ul><li class="l2"><a href="#what-is-azure-bicep"><span class="toc-text">What is Azure Bicep?</span></a></li><li class="l2"><a href="#what-are-bicep-modules"><span class="toc-text">What are Bicep modules?</span></a></li><li class="l2"><a href="#why-should-i-use-modules"><span class="toc-text">Why should I use modules?</span></a></li><li class="l2"><a href="#problem"><span class="toc-text">Problem</span></a></li><li class="l2"><a href="#solution"><span class="toc-text">Solution</span></a></li><li class="l2"><a href="#summary"><span class="toc-text">Summary</span></a></li></ul></div></nav><div class="prose">
 <h2 id="what-is-azure-bicep"><a class="anchor" href="#what-is-azure-bicep" aria-hidden="true" tabindex="-1">#</a>What is Azure Bicep?</h2>
-<p><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep" rel="noopener" class="external">Bicep</a> is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep" rel="noopener" class="external">Bicep</a> is Microsoft&#39;s language for deploying Azure resources. You describe the resources you want, and Azure works out how to create or update them.</p>
 <p>Update, December 2026: Bicep now has user-defined functions, which do this job without a module. I wrote about the switch in <a href="../../posts/create-user-defined-functions-with-azure-bicep/" class="internal">Create User Defined Functions with Azure Bicep</a>. Modules are still the right tool when the shared code deploys resources.</p>
 <figure class="code"><figcaption class="code-title">storage-account.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-function">@description</span>(<span class="tok-string">'Optional. The location of the resource to be deployed in to.'</span>)
 <span class="tok-keyword">param</span> location <span class="tok-type">string</span> = <span class="tok-function">resourceGroup</span>().<span class="tok-property">location</span>
@@ -86,7 +86,7 @@
 <p>A helper module deploys no Azure resources. It handles repetitive work, like returning values in the format you need.</p>
 <p>This helps when you need the same values throughout your code base, such as IP addresses, dates and resource naming conventions. These values need a certain format, and the more your code base grows, the more places need them.</p>
 <h2 id="problem"><a class="anchor" href="#problem" aria-hidden="true" tabindex="-1">#</a>Problem</h2>
-<p>Take IP addresses as an example. Each resource expects them in its own format, which makes infrastructure harder to manage. An incorrect format can result in deployment errors or connectivity issues, causing potential downtime. For example:</p>
+<p>Take IP addresses. Each resource expects them in its own format, and getting one wrong means a failed deployment or a service that can&#39;t be reached. For example:</p>
 <figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">module</span> storageAccountModule <span class="tok-string">'../storage-account.bicep'</span> = {
   <span class="tok-property">name</span>: <span class="tok-string">'storageDeploy'</span>
   <span class="tok-property">params</span>: {
@@ -103,7 +103,7 @@
     }
   }
 }</code></pre></figure>
-<p>The <code>IPRule</code> arrays are made up of objects with two values inside: <strong>action</strong> and <strong>value</strong>. Action is the action of the IP rule which has a type of <code>&#39;Allow&#39; | &#39;Deny&#39;</code>, and value specifies the IP or IP range in <a href="https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing" rel="noopener" class="external">CIDR</a> format.</p>
+<p>The <code>IPRule</code> arrays are made up of objects with two values inside: <strong>action</strong> and <strong>value</strong>. Action is <code>&#39;Allow&#39;</code> or <code>&#39;Deny&#39;</code>, and value is the IP or IP range in <a href="https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing" rel="noopener" class="external">CIDR</a> format.</p>
 <p>That configuration is valid for storage accounts, but it doesn&#39;t work for Cosmos DB:</p>
 <figure class="code"><figcaption class="code-title">main.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">module</span> cosmos <span class="tok-string">'../cosmos.bicep'</span> = {
   <span class="tok-property">name</span>: <span class="tok-string">'cosmosDeploy'</span>
@@ -119,7 +119,7 @@
 }</code></pre></figure>
 <p>Here, <code>ipAddressOrRange</code> is the only valid field in <code>IPRule</code>.</p>
 <h2 id="solution"><a class="anchor" href="#solution" aria-hidden="true" tabindex="-1">#</a>Solution</h2>
-<p>To avoid misconfigurations or a large variable containing all IP addresses at the top of all your Bicep files, you can make use of a helper module.</p>
+<p>Instead of copying a big list of IP addresses to the top of every Bicep file, put the list and the formatting in a helper module.</p>
 <figure class="code"><figcaption class="code-title">ip-range-helper.bicep</figcaption><pre data-lang="bicep"><code class="language-bicep"><span class="tok-keyword">var</span> whiteListedIps = [
   {
     <span class="tok-property">Name</span>: <span class="tok-string">'Rule1'</span>
@@ -164,7 +164,7 @@
   }
 }</code></pre></figure>
 <h2 id="summary"><a class="anchor" href="#summary" aria-hidden="true" tabindex="-1">#</a>Summary</h2>
-<p>Bicep modules make code easier to read and reuse, and they are also a good tool for repetitive tasks and for keeping your infrastructure consistent. A helper module lets you define a format once and use it everywhere.</p>
+<p>Modules make Bicep easier to read and reuse, and they work for repeated chores too. A helper module lets you define a format once and use it everywhere.</p>
 </div>
 <nav class="pager" aria-label="More pages"><span></span><a class="next" href="../../posts/create-user-defined-functions-with-azure-bicep/"><small>Newer</small>Create User Defined Functions with Azure Bicep</a></nav>
 </article>

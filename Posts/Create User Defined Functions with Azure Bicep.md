@@ -6,7 +6,7 @@ description: "Write your own Bicep functions to keep repeated logic consistent, 
 
 ## What is Azure Bicep?
 
-[Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep) is a domain-specific language (DSL) that uses a declarative syntax to deploy Azure resources. It provides concise syntax, reliable type safety, and support for code reuse.
+[Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview?tabs=bicep) is Microsoft's language for deploying Azure resources. You describe the resources you want, and Azure works out how to create or update them.
 
 You need Bicep CLI 0.26 or newer to use user-defined functions.
 
@@ -127,7 +127,7 @@ In production, the function returns:
 
 Outside production it returns the same object without `ddosProtection` and `firewallRules`.
 
-This example demonstrates how user-defined functions can help manage environment-specific configurations efficiently, reducing code duplication and potential errors.
+The per-environment differences live in one function instead of being copied into every file that builds a network.
 
 ## What I did before functions
 
@@ -166,22 +166,22 @@ module cosmos '../cosmos.bicep' = {
 }
 ```
 
-This approach served me well for years, and it still has its merits. Some benefits of using helper modules include:
+This worked well for years, and it still has its uses. Helper modules can:
 
-- The ability to encapsulate complex logic and include resource definitions if needed.
-- The flexibility to return multiple outputs of various types.
+- Wrap more complex logic, and deploy resources if needed.
+- Return several outputs of different types.
 
-User-defined functions have several advantages over helper modules:
+Functions have a few advantages over helper modules:
 
 - No nested deployment. A module becomes its own deployment, while a function is just an expression in the same template.
 - Easy parameterization and use within the same file, or in other files through `@export()` and `import`.
-- Ideal for simple, repetitive logic that doesn't involve resource creation.
+- A good fit for small, repeated logic that doesn't create resources.
 
-While both approaches have their place, the introduction of user-defined functions has significantly streamlined many of our common tasks in Bicep.
+Both still have a place, but functions now cover most of what my helper modules did.
 
 ## How I use functions today
 
-I've moved all our helper logic from helper modules to user-defined functions. This change has been particularly beneficial for handling structured IP range inputs, which are required by many of our resources but often in different formats.
+I've moved all our helper logic from modules to functions. The biggest win was IP ranges: lots of our resources need them, each in a slightly different format.
 
 ```bicep ip-range-helper.bicep
 var whiteListedIps = [
@@ -253,6 +253,4 @@ The IP addresses are the same, but each resource wants them in a different shape
 
 ## Conclusion
 
-User-defined functions in Bicep provide a powerful way to reduce code duplication and enforce consistent logic within your infrastructure-as-code. They offer the flexibility to create both simple and complex functions, allowing you to encapsulate logic as needed.
-
-By using functions instead of helper modules, you can achieve the same benefits of code reuse and consistency without an extra deployment for every helper. This approach makes them more efficient and easier to maintain.
+User-defined functions are the simplest way I've found to keep repeated logic in one place in Bicep. You get the same reuse as a helper module without an extra deployment for every helper, and there's less to maintain.
