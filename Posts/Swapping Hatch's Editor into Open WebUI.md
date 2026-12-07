@@ -1,17 +1,45 @@
 ---
 date: 2026-12-07
-description: "I replaced Open WebUI's Markdown file editor with @hatchmd/editor and measured what changed."
+description: "Open WebUI's file editor rewrites dozens of lines when you change one word. I swapped in Hatch's editor and measured the difference."
 ---
 
-I've been building [[Hatch]], a notes app that keeps everything as Markdown files. Its editor is on npm as `@hatchmd/editor`. I wanted to see how it would hold up inside someone else's app, so I swapped it into [Open WebUI](https://github.com/open-webui/open-webui) in place of its Markdown file editor.
+Change one word in a README in Open WebUI's file editor, save, and the diff shows dozens of lines you never touched. I swapped in the editor from [[Hatch]] to see if that goes away, and measured what else changed.
 
-## The round-trip problem
+**Short version:** a one-word edit used to rewrite a median of 69 other lines. Now it rewrites none. Typing in a 500 KB file takes 13x less work per key, and the editor loads about a quarter of the JavaScript.
 
-Open WebUI edits Markdown files with Tiptap. It converts the Markdown to HTML with marked, edits that in Tiptap, then converts it back with Turndown on save. That round trip doesn't give you back the file you started with.
+## Try it
 
-I took 103 real READMEs, opened each one, typed one word and saved. The median file came back with 69 other lines changed. Not one kept the rest of the file untouched.
+Change a word in the README below. The left pane is the file `@hatchmd/editor` would save. The right pane sends the same text through marked and Turndown with Open WebUI's settings, which is the round trip its editor does on every save. It changes lines before you've typed anything.
 
-That isn't Tiptap's fault, just what happens when Markdown goes through HTML and back. `@hatchmd/editor` reads and writes Markdown directly and only rewrites the block you touched. With it, all 103 files changed only on the line I edited.
+```demo
+src: "[[Demos/round-trip/index.html]]"
+height: 680
+title: A README in @hatchmd/editor, with what each editor would save
+```
+
+## Where the extra lines come from
+
+Open WebUI converts the Markdown to HTML with marked, edits that in Tiptap, then converts it back with Turndown on save. HTML doesn't keep track of how the Markdown was written. A list made with `-` and one made with `*` become the same HTML, and so do a centered `<h1>` and a plain `#` heading. Turndown has to pick one way to write each of them back, and it's often not the way the file had it.
+
+Tiptap never sees the Markdown, so the rewrites come from the conversion on either side of it. Here's what that round trip does to the top of Hatch's own README, before anyone types a word (lines shortened):
+
+```diff README.md
+-<h1 align="center">Hatch</h1>
++# Hatch
+
+-<p align="center">The notes app…</p>
++The notes app…
+
+-- An MCP server gives agents search
+-- The built-in chat proposes edits
++*   An MCP server gives agents search
++*   The built-in chat proposes edits
+
+-|---|---|
++| --- | --- |
+```
+
+`@hatchmd/editor` skips the HTML step. It reads and writes Markdown directly and only rewrites the block you touched. In the benchmark, all 103 READMEs came back changed on the edited line and nowhere else.
 
 ## The numbers
 
