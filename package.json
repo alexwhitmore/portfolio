@@ -1,0 +1,19 @@
+{
+  "name": "whitmore.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demos": "node .demos/build.mjs",
+    "build": "npm run demos && ${HATCH_SITE:-hatch-site} build . --out site --cloudflare-analytics",
+    "deploy": "wrangler pages deploy site --project-name whitmore-io --branch main"
+  },
+  "devDependencies": {
+    "@hatchmd/editor": "0.2.0",
+    "@hatchmd/publish": "0.2.0",
+    "@joplin/turndown-plugin-gfm": "^1.0.62",
+    "esbuild": "^0.25.0",
+    "marked": "^9.1.6",
+    "turndown": "^7.2.0",
+    "wrangler": "^4.0.0"
+  }
+}
