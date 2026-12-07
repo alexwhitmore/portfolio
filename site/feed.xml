@@ -3,6 +3,7 @@
 <title>Alex Whitmore</title>
 <link>https://whitmore.io/</link>
 <description>Alex Whitmore is a Senior Engineer working on DevOps and cloud infrastructure, and the maker of Hatch.</description>
+<item><title>Swapping Hatch&#39;s Editor into Open WebUI</title><link>https://whitmore.io/posts/swapping-hatch-s-editor-into-open-webui/</link><guid>https://whitmore.io/posts/swapping-hatch-s-editor-into-open-webui/</guid><pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate><description>I replaced Open WebUI&#39;s Markdown file editor with @hatchmd/editor and measured what changed.</description></item>
 <item><title>Create User Defined Functions with Azure Bicep</title><link>https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/</link><guid>https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/</guid><pubDate>Sun, 11 Aug 2024 12:00:00 GMT</pubDate><description>How to write Bicep functions to keep repeated logic consistent, and how they replaced my helper modules.</description></item>
 <item><title>Create Helper Modules with Azure Bicep</title><link>https://whitmore.io/posts/create-helper-modules-with-azure-bicep/</link><guid>https://whitmore.io/posts/create-helper-modules-with-azure-bicep/</guid><pubDate>Sun, 16 Jun 2024 12:00:00 GMT</pubDate><description>Use Bicep helper modules for repetitive tasks like formatting IP addresses and dates, or handling naming conventions.</description></item>
 </channel></rss>
