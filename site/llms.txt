@@ -8,4 +8,5 @@
 - [Alex Whitmore](https://whitmore.io/): Senior engineer working on DevOps and cloud infrastructure. Outside work I'm usually climbing or hiking, or out on a bike.
 - [Create Helper Modules with Azure Bicep](https://whitmore.io/posts/create-helper-modules-with-azure-bicep/): Use Bicep helper modules for repetitive tasks like formatting IP addresses and dates, or handling naming conventions.
 - [Create User Defined Functions with Azure Bicep](https://whitmore.io/posts/create-user-defined-functions-with-azure-bicep/): How to write Bicep functions to keep repeated logic consistent, and how they replaced my helper modules.
+- [Swapping Hatch's Editor into Open WebUI](https://whitmore.io/posts/swapping-hatch-s-editor-into-open-webui/): I put @hatchmd/editor into Open WebUI in place of its Markdown file editor and measured what changed.
 - [Hatch](https://whitmore.io/projects/hatch/): An open-source notes app your agents share.

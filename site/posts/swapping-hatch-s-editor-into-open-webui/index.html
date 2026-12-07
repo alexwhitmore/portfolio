@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swapping Hatch&#39;s Editor into Open WebUI · Alex Whitmore</title>
+<meta name="description" content="I put @hatchmd/editor into Open WebUI in place of its Markdown file editor and measured what changed.">
+<link rel="canonical" href="https://whitmore.io/posts/swapping-hatch-s-editor-into-open-webui/">
+<meta property="og:site_name" content="Alex Whitmore">
+<meta property="og:title" content="Swapping Hatch&#39;s Editor into Open WebUI">
+<meta property="og:description" content="I put @hatchmd/editor into Open WebUI in place of its Markdown file editor and measured what changed.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://whitmore.io/posts/swapping-hatch-s-editor-into-open-webui/">
+<meta property="og:image" content="https://whitmore.io/posts/swapping-hatch-s-editor-into-open-webui/card.1841cac0.png">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Swapping Hatch&#39;s Editor into Open WebUI">
+<meta name="twitter:description" content="I put @hatchmd/editor into Open WebUI in place of its Markdown file editor and measured what changed.">
+<meta name="twitter:image" content="https://whitmore.io/posts/swapping-hatch-s-editor-into-open-webui/card.1841cac0.png">
+<meta name="author" content="Alex Whitmore">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Swapping Hatch's Editor into Open WebUI","description":"I put @hatchmd/editor into Open WebUI in place of its Markdown file editor and measured what changed.","datePublished":"2026-12-07","author":{"@type":"Person","name":"Alex Whitmore"},"image":"https://whitmore.io/posts/swapping-hatch-s-editor-into-open-webui/card.1841cac0.png","mainEntityOfPage":"https://whitmore.io/posts/swapping-hatch-s-editor-into-open-webui/"}</script>
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="Hatch">
+<link rel="icon" href="../../favicon.f7456137.svg">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.33386c73.png">
+<meta name="hatch-root" content="../../">
+<script src="../../mode.76eea63a88.js"></script>
+<link rel="stylesheet" href="../../site.79d438821c.css">
+<script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href]:not([href*=':'], [href^='//'], [href^='#'], [href*='__'], [href$='.md' i], [href$='.xml' i], [href$='.json' i], [href$='.txt' i], [href$='.pdf' i], [href$='.zip' i], [href$='.csv' i], [href$='.png' i], [href$='.jpg' i], [href$='.jpeg' i], [href$='.gif' i], [href$='.webp' i], [href$='.avif' i], [href$='.svg' i], [href$='.mp4' i], [href$='.webm' i], [href$='.mov' i], [href$='.mp3' i], [href$='.wav' i], [href$='.ogg' i], [href$='.m4a' i], [rel~=nofollow], [download], [target])"},"eagerness":"moderate"}]}</script>
+<link rel="alternate" type="application/rss+xml" title="Alex Whitmore" href="../../feed.xml">
+</head>
+<body class="kind-blog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../">Alex Whitmore</a>
+  
+  <nav aria-label="Site"><a href="../../posts/" aria-current="true">Posts</a><a href="../../about/">About</a></nav>
+  <button class="search-open" type="button" aria-haspopup="dialog" data-root="../../" hidden>Search <kbd>/</kbd></button>
+  <button type="button" class="mode-toggle" data-theme-toggle aria-label="Switch between light and dark"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></svg></button>
+</header>
+<div class="frame">
+
+
+<main id="main" tabindex="-1">
+<article class="note post has-toc">
+<header class="note-head"><h1>Swapping Hatch&#39;s Editor into Open WebUI</h1><p class="meta"><time datetime="2026-12-07">Dec 7, 2026</time> · <span class="reading-time">1 min read</span></p></header>
+<nav class="post-toc is-side" aria-label="On this page" data-toc><div class="toc-in"><p class="toc-title">On this page</p><ul><li class="l2"><a href="#what-i-was-looking-for"><span class="toc-text">What I was looking for</span></a></li><li class="l2"><a href="#the-numbers"><span class="toc-text">The numbers</span></a></li><li class="l2"><a href="#the-code"><span class="toc-text">The code</span></a></li></ul></div></nav><div class="prose">
+<p>I&#39;ve been building <a href="../../projects/hatch/" class="internal">Hatch</a>, a notes app that keeps everything as Markdown files. Its editor is on npm as <code>@hatchmd/editor</code>. I wanted to see how it holds up inside someone else&#39;s app, so I swapped it into <a href="https://github.com/open-webui/open-webui" rel="noopener" class="external">Open WebUI</a> in place of the editor it uses for Markdown files.</p>
+<h2 id="what-i-was-looking-for"><a class="anchor" href="#what-i-was-looking-for" aria-hidden="true" tabindex="-1">#</a>What I was looking for</h2>
+<p>Open WebUI edits Markdown files with Tiptap. It turns the Markdown into HTML with marked, lets Tiptap edit the HTML, then turns it back into Markdown with Turndown when you save. That round trip doesn&#39;t give you back the file you started with.</p>
+<p>I took 103 real READMEs, opened each one, typed one word and saved. The median file came back with 69 other lines changed. Not one file came back with only the edited line changed.</p>
+<p>That isn&#39;t Tiptap&#39;s fault. It&#39;s what happens when Markdown goes through HTML and back. <code>@hatchmd/editor</code> reads and writes Markdown directly and only rewrites the block you touched. With it, all 103 files changed only on the line I edited.</p>
+<h2 id="the-numbers"><a class="anchor" href="#the-numbers" aria-hidden="true" tabindex="-1">#</a>The numbers</h2>
+<p>Same component and props, only the editor swapped. Medians of 5 runs in Chromium.</p>
+<p><img alt="Chart comparing Open WebUI&#39;s file editor before and after the swap" loading="lazy" src="../../assets/open-webui-editor-results.1a0e7c050f.webp" srcset="../../assets/open-webui-editor-results.1a0e7c050f.webp 1600w" sizes="(max-width: 760px) 100vw, 720px" width="1600" height="1056" decoding="async"></p>
+<div class="table"><table><thead><tr><th style="text-align:left"></th><th style="text-align:right">Before</th><th style="text-align:right">After</th></tr></thead><tbody><tr><td style="text-align:left">Other lines rewritten by a one-word edit (median)</td><td style="text-align:right">69</td><td style="text-align:right">0</td></tr><tr><td style="text-align:left">Files where only the edited line changed</td><td style="text-align:right">0 of 103</td><td style="text-align:right">103 of 103</td></tr><tr><td style="text-align:left">Main-thread work per key, 500 KB file</td><td style="text-align:right">191 ms</td><td style="text-align:right">14 ms</td></tr><tr><td style="text-align:left">Opening a 500 KB file</td><td style="text-align:right">566 ms</td><td style="text-align:right">384 ms</td></tr><tr><td style="text-align:left">JS heap with that file open</td><td style="text-align:right">30.7 MB</td><td style="text-align:right">11.7 MB</td></tr><tr><td style="text-align:left">JS to open the editor (gzip)</td><td style="text-align:right">903 KB</td><td style="text-align:right">217 KB + 9 KB CSS</td></tr></tbody></table></div>
+<p>There&#39;s one loss. The whole app&#39;s JS and CSS went from 16.39 MB to 16.48 MB, about 0.6% more, because Tiptap still ships for the chat box.</p>
+<h2 id="the-code"><a class="anchor" href="#the-code" aria-hidden="true" tabindex="-1">#</a>The code</h2>
+<p>The fork is at <a href="https://github.com/alexwhitmore/open-webui/tree/hatch-editor" rel="noopener" class="external">alexwhitmore/open-webui</a> on the <code>hatch-editor</code> branch. The benchmark and full results are in <a href="https://github.com/alexwhitmore/open-webui/tree/hatch-editor/bench/hatch-editor" rel="noopener" class="external">bench/hatch-editor</a>. It uses <code>@hatchmd/editor</code> 0.2.0 from npm.</p>
+</div>
+<nav class="pager" aria-label="More pages"><a class="prev" href="../../posts/create-user-defined-functions-with-azure-bicep/"><small>Older</small>Create User Defined Functions with Azure Bicep</a></nav>
+</article>
+</main>
+
+</div>
+<footer class="foot"><span>© Alex Whitmore</span><nav class="foot-links" aria-label="Footer"><a href="https://github.com/alexwhitmore" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/a-whitmore/" rel="noopener">LinkedIn</a><a href="../../feed.xml">RSS</a></nav><span>Made with <a href="https://github.com/alexwhitmore/hatchmd" rel="noopener">Hatch</a></span></footer>
+<script src="../../search.294b33b054.js" defer></script><script src="../../toc.4dae4424b3.js" defer></script><script src="../../pictures.bc071f5009.js" defer></script>
+</body>
+</html>
