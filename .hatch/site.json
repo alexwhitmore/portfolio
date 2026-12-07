@@ -107,6 +107,5 @@
       "from": "/posts/bicep-helper-modules/",
       "to": "/posts/create-helper-modules-with-azure-bicep/"
     }
-  ],
-  "transitions": true
+  ]
 }

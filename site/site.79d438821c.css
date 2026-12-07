@@ -291,7 +291,7 @@ dialog.search li small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-l
 
 @media (max-width:1100px){.has-sidebar .frame{grid-template-columns:200px minmax(0,1fr)}.toc{display:none}}
 @media (max-width:760px){.has-sidebar .frame{grid-template-columns:minmax(0,1fr)}.sidebar{display:none}.sidebar-menu{display:block;padding-top:16px}.top{padding:0 16px;gap:12px}.frame{padding:0 16px}main{padding-top:28px}.search-open kbd{display:none}.search-open{padding:0 10px}.foot{padding-left:16px;padding-right:16px}}
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* Touch screens: 44px to press, and 16px text in fields so iOS doesn't zoom the page */
 @media (max-width:520px){.top{position:static;flex-wrap:wrap;height:auto;min-height:52px;row-gap:0}.top{flex-wrap:nowrap;gap:8px}.brand{flex:none;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top nav{flex:1 1 auto;min-width:0;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none;padding:0 8px}}
