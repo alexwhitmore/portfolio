@@ -45,18 +45,26 @@ Tiptap never sees the Markdown, so the rewrites come from the conversion on eith
 
 I kept the same component and props, swapping only the editor. Browser measurements are medians of 5 runs in Chromium.
 
-![Chart comparing Open WebUI's file editor before and after the swap](Pictures/open-webui-editor-results.webp)
+```chart
+type: bar
+title: Percent of before, lower is better
+values: true
+labels: [Rewrites, Typing, Memory, JS, Opening]
+series:
+  - title: Percent of before
+    data: [0, 7, 38, 24, 68]
+```
 
 | | Before | After |
 | :-- | --: | --: |
 | Other lines rewritten by a one-word edit (median) | 69 | 0 |
-| Files where only the edited line changed | 0 of 103 | 103 of 103 |
+| Files where only the edited line changed | 0 of 103 | 103 of 103 |
 | Main-thread work per keystroke, 500 KB file | 191 ms | 14 ms |
 | Opening a 500 KB file | 566 ms | 384 ms |
 | JS heap with that file open | 30.7 MB | 11.7 MB |
-| JS to open the editor (gzip) | 903 KB | 217 KB + 9 KB CSS |
+| JS to open the editor (gzip) | 903 KB | 217 KB |
 
-The one regression: total JS and CSS for the whole app went from 16.39 MB to 16.48 MB (about 0.6% more), because Tiptap still ships for the chat box.
+The new editor also loads 9 KB of CSS, which isn't in that last figure. The one regression: total JS and CSS for the whole app went from 16.39 MB to 16.48 MB (about 0.6% more), because Tiptap still ships for the chat box.
 
 ## The code
 
