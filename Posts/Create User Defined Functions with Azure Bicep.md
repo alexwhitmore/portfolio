@@ -1,7 +1,7 @@
 ---
 date: 2024-08-11
 updated: 2026-12-07
-description: "Write your own Bicep functions to keep repeated logic consistent, and how they replaced my helper modules."
+description: "How to write Bicep functions to keep repeated logic consistent, and how they replaced my helper modules."
 ---
 
 ## What is Azure Bicep?
@@ -12,7 +12,7 @@ You need Bicep CLI 0.26 or newer to use user-defined functions.
 
 ## What are user-defined functions?
 
-Unlike the [standard Bicep functions](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-functions) that every Bicep file can use, user-defined functions are ones you write yourself. They help when a complicated expression repeats across your Bicep files and the logic has to stay consistent.
+Along with the [standard Bicep functions](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/bicep-functions) available in every file, Bicep lets you write your own. They help when a complicated expression repeats across your Bicep files and the logic has to stay consistent.
 
 ## Limitations
 
@@ -39,7 +39,7 @@ The output:
 
 ## Examples
 
-Here's a practical example of a user-defined function that generates network configurations based on the deployment environment:
+Here's an example function that builds a network configuration based on the deployment environment:
 
 ```bicep network-config.bicep
 @export()
@@ -70,7 +70,7 @@ func getNetworkConfig(env string) object => union({
 
 A function body is a single expression after `=>`, so there's no `var` or `return` inside it. Here `union` merges the base settings with the production extras, or with an empty object everywhere else.
 
-Here's how you would use this function in your main Bicep file:
+You can call it from your main Bicep file like this:
 
 ```bicep main.bicep
 import { getNetworkConfig } from 'network-config.bicep'
@@ -131,7 +131,7 @@ The per-environment differences live in one function instead of being copied int
 
 ## What I did before functions
 
-Before the introduction of user-defined functions in Bicep, I relied on what I called [[Create Helper Modules with Azure Bicep|helper modules]]. This approach involved creating a separate Bicep file as a module, outputting the result, and using it throughout my codebase. Here's a quick example:
+Before Bicep had user-defined functions, I used what I called [[Create Helper Modules with Azure Bicep|helper modules]]. You put the logic in a separate Bicep module and read its output from the rest of the codebase. For example:
 
 ```bicep helper.bicep
 var whiteListedIps = [
@@ -150,7 +150,7 @@ var cosmosFormat = [for address in whiteListedIps: {
 output cosmosFormat array = cosmosFormat
 ```
 
-The usage in the main file would look like this:
+In the main file, you'd call it like this:
 
 ```bicep main.bicep
 module ipRangeHelper 'helper.bicep' = {
@@ -174,11 +174,7 @@ This worked well for years, and it still has its uses. Helper modules can:
 Functions have a few advantages over helper modules:
 
 - No nested deployment. A module becomes its own deployment, while a function is just an expression in the same template.
-- Easy parameterization and use within the same file, or in other files through `@export()` and `import`.
-- A good fit for small, repeated logic that doesn't create resources.
-
-Both still have a place, but functions now cover most of what my helper modules did.
-
+- Easy to pass parameters and reuse in the same file, or share across files with `@export()` and `import`.
 ## How I use functions today
 
 I've moved all our helper logic from modules to functions. The biggest win was IP ranges: lots of our resources need them, each in a slightly different format.
@@ -205,7 +201,7 @@ func storageIpFormat() array => [for address in whiteListedIps: {
 }]
 ```
 
-Here's an example of how we use these functions:
+We call them like this:
 
 ```bicep main.bicep
 import { cosmosIpFormat, storageIpFormat } from 'ip-range-helper.bicep'
@@ -250,7 +246,3 @@ The outputs from these functions are:
 ```
 
 The IP addresses are the same, but each resource wants them in a different shape with different parameter names. That makes it a good job for a function: one place to get the format right.
-
-## Conclusion
-
-User-defined functions are the simplest way I've found to keep repeated logic in one place in Bicep. You get the same reuse as a helper module without an extra deployment for every helper, and there's less to maintain.

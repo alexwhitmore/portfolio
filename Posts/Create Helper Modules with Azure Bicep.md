@@ -1,7 +1,7 @@
 ---
 date: 2024-06-16
 updated: 2026-12-07
-description: "Use helper modules to assist with repetitive tasks like handling IP address formats, dates, or even naming conventions."
+description: "Use Bicep helper modules for repetitive tasks like formatting IP addresses and dates, or handling naming conventions."
 ---
 
 ## What is Azure Bicep?
@@ -38,7 +38,7 @@ A Bicep resource that deploys a standard Azure Storage account.
 
 ## What are Bicep modules?
 
-Modules are Bicep files deployed from another Bicep file. They make your code easier to read by wrapping up the details of a deployment, and they let you reuse code across deployments. The [documentation](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules) covers them in depth.
+Modules are Bicep files deployed from another Bicep file. They hide deployment details so the calling file stays readable, and let you reuse code across deployments. See the [Bicep module docs](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/modules) for the full details.
 
 ```bicep main.bicep
 var storageAccountName = 'toylaunch${uniqueString(resourceGroup().id)}'
@@ -55,15 +55,15 @@ The basic syntax for a Storage Account module. The snippet uses the resource fro
 
 ## Why should I use modules?
 
-Modules make your files easier to read, easier to reuse and flatter. They also let you create _helper modules_.
+Beyond readability and reuse, modules keep your main files flatter. They also let you create _helper modules_.
 
 A helper module deploys no Azure resources. It handles repetitive work, like returning values in the format you need.
 
-This helps when you need the same values throughout your code base, such as IP addresses, dates and resource naming conventions. These values need a certain format, and the more your code base grows, the more places need them.
+This helps when you need the same values across a codebase, such as IP addresses, dates and resource naming conventions. Each one expects a specific format, and the bigger the codebase gets, the more places you have to keep it right.
 
 ## Problem
 
-Take IP addresses. Each resource expects them in its own format, and getting one wrong means a failed deployment or a service that can't be reached. For example:
+Each resource expects IP addresses in its own format, and getting one wrong means a failed deployment or a service that can't be reached. For example:
 
 ```bicep main.bicep
 module storageAccountModule '../storage-account.bicep' = {
@@ -159,6 +159,4 @@ module cosmos '../cosmos.bicep' = {
 }
 ```
 
-## Summary
-
-Modules make Bicep easier to read and reuse, and they work for repeated chores too. A helper module lets you define a format once and use it everywhere.
+Add an address to the list once, and every resource that uses the helper picks it up on its next deployment.

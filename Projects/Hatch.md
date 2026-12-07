@@ -1,5 +1,5 @@
 ---
-description: "The notes app your agents share. Open source."
+description: "An open-source notes app your agents share."
 order: 1
 ---
 
@@ -9,9 +9,9 @@ Hatch is a notes app that keeps everything as Markdown files in a folder you own
 
 ![A note open in Hatch, with the vault's folders on the left](Pictures/hatch-note.webp)
 
-Claude Code, Codex, Cursor and your own agents read and write the same folder. Every change an agent makes arrives as a diff you can keep, edit or undo.
+Claude Code, Codex, Cursor and your own agents read and write the same folder. Every change an agent makes shows up as a diff, so you can keep or undo it, or edit it yourself.
 
-It runs on the web, as a desktop app and on phones. Any folder can be published as a blog, docs site or portfolio. This site is one.
+It runs as a desktop app and on the web, and works on phones too. You can also publish any folder as a blog or docs site. That's how this site is published.
 
 ```links
 items:

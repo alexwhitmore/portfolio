@@ -4,7 +4,7 @@ publish: true
 
 # Alex Whitmore
 
-Senior engineer working on DevOps and cloud infrastructure. Outside work I'm usually climbing, hiking or biking.
+Senior engineer working on DevOps and cloud infrastructure. Outside work I'm usually climbing or hiking, or out on a bike.
 
 ## Work
 
@@ -12,7 +12,7 @@ Senior engineer working on DevOps and cloud infrastructure. Outside work I'm usu
 look: list
 items:
   - title: Hatch
-    text: The notes app your agents share. Open source.
+    text: An open-source notes app your agents share.
     link: "[[Hatch]]"
 ```
 
