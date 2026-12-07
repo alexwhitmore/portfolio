@@ -83,6 +83,7 @@
   },
   "footer": {
     "credit": true,
+    "copyright": false,
     "links": [
       {
         "label": "GitHub",
