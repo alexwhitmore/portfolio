@@ -1,5 +1,5 @@
 // Type in the editor: the left pane is what @hatchmd/editor saves, the right one is the same text
-// sent through marked and Turndown with Open WebUI's settings. Changed lines are marked in both.
+// sent through marked and Turndown with Open WebUI's settings. Each pane lists the lines that differ from the file.
 import { createEditor } from '@hatchmd/editor'
 import { Marked } from 'marked'
 import TurndownService from 'turndown'
@@ -33,12 +33,25 @@ function pane(id: string) {
   return (text: string) => {
     const changed = changedLines(sample, text)
     const removed = Math.max(0, sample.split('\n').length - (text.split('\n').length - changed.size))
-    pre.replaceChildren(...text.replace(/\n$/, '').split('\n').map((line, i) => {
+    // Only the lines that differ from the file, so the panes stay short and nothing needs scrolling
+    const rows = text.replace(/\n$/, '').split('\n').flatMap((line, i) => {
+      if (!changed.has(i)) return []
       const row = document.createElement('span')
-      row.className = changed.has(i) ? 'line changed' : 'line'
-      row.textContent = `${line}\n`
-      return row
-    }))
+      row.className = 'line changed'
+      const n = document.createElement('i')
+      n.textContent = String(i + 1)
+      const code = document.createElement('span')
+      code.textContent = `${line}\n`
+      row.append(n, code)
+      return [row]
+    })
+    if (!rows.length) {
+      const same = document.createElement('span')
+      same.className = 'same'
+      same.textContent = 'Every line matches the file'
+      rows.push(same)
+    }
+    pre.replaceChildren(...rows)
     const k = Math.max(changed.size, removed)
     count.textContent = k === 0 ? 'no lines changed' : `${k} line${k === 1 ? '' : 's'} changed`
     count.classList.toggle('bad', k > 1)

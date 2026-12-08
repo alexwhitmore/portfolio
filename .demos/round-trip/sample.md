@@ -13,16 +13,6 @@ Install
 npm install tinyqueue
 ```
 
-## Usage
-
-Open a queue, add a job, then start a worker:
-
-```js
-import { open } from 'tinyqueue'
-const q = open('jobs.db')
-await q.add('email', { to: 'sam@example.com' })
-```
-
 1. Jobs run in the order they were added.
 2. A job that throws is tried again.
 3. After five tries it moves to `dead`.
