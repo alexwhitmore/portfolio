@@ -32,7 +32,7 @@ Change a word in the README below. Under it, the left pane lists the lines `@hat
 
 ```demo
 src: "[[Demos/round-trip/index.html]]"
-height: 680
+height: 1120
 fit: true
 title: A README in @hatchmd/editor, with what each editor would save
 ```
