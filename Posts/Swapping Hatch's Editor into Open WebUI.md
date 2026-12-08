@@ -28,7 +28,7 @@ items:
 
 ## Try it
 
-Change a word in the README below. Under it, the left pane lists the lines `@hatchmd/editor` would change when it saves. The right pane does the same for marked and Turndown with Open WebUI's settings, the round trip its editor does on every save. The right pane has changed lines before you've typed anything.
+Edit a word in the README below. Under it, the left pane lists the lines `@hatchmd/editor` would change on save. The right shows what `marked` and Turndown change with Open WebUI's settings (the round trip its editor runs on every save). Even before you type anything, the right pane already has changes.
 
 ```demo
 src: "[[Demos/round-trip/index.html]]"
